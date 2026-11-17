@@ -36,12 +36,14 @@ days not yet invoiced.**
   a Sum meter. A repeated, late or reordered line cannot count twice or lose a day.
 - **Days are UTC.** Every service counts days in UTC, as Grove, S3 and R2 do. A day belongs to the
   calendar month of its UTC date. A request at 1 Nov 02:00 IST (31 Oct 20:30 UTC) is October's.
-- **Issued after the UTC month closes; late days carry over.** Invoices are issued on the 1st,
-  a few hours after drafting. An invoice that bills metered usage is issued no earlier than 08:00
-  IST on the 1st, after the UTC month has closed (05:30 IST). Its metered lines are recomputed from
-  the days not yet invoiced up to its period end, and the invoice is stamped on each day it bills.
+- **Drafted after the UTC month closes; late days carry over.** The monthly draft run moves from
+  00:00 to 08:00 IST on the 1st, after the UTC month has closed (05:30 IST). The draft recounts
+  each usage month from the days not yet invoiced up to its period end, and the invoice is stamped
+  on each day and on each monthly rollup it bills. A stamped month is never recounted.
   A day that arrives later, for example from an outbox catching up after an outage, is billed on
   the next month's invoice. A stamped day is never changed, so no day is billed twice or lost.
+  Cancelling an invoice clears its stamps, so its replacement bills the same days. A month below the
+  minimum invoice amount makes no invoice, so its days stay unstamped and go on the next one.
 - **A missing day is estimated late, and replaced if the real value comes.** 48 hours after a UTC
   day ends, a subject that was active with no line for it gets the last reading, marked estimated
   (D-27). A real line that arrives later replaces the estimate while the day is not invoiced.

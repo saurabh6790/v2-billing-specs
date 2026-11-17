@@ -134,13 +134,14 @@ estimate while the day is not invoiced.
    job recomputes only changed months, one grouped query per page, and writes the monthly
    `Usage Rollup` (Authoritative): Level = sum of daily peaks ÷ days in the month (GB-month, as R2);
    Sum = sum of the days. The Overview reads the rollup, at most one job-run behind.
-2. **Draft on the billing day.** The draft made on the 1st (00:00 IST, still the last UTC day)
-   carries the running figure.
-3. **Issue after the UTC month closes.** Invoices are issued on the 1st, a few hours after
-   drafting. One that bills metered usage is issued no earlier than 08:00 IST, after the UTC month
-   has closed. Its metered lines are recomputed from the days not yet invoiced up to its period end,
-   and the invoice is stamped on each day it bills. A day that arrives later goes on the next
-   month's invoice, so nothing is lost or billed twice.
+2. **Draft after the UTC month closes.** The monthly draft run is at 08:00 IST on the 1st, after
+   the UTC month has closed (05:30 IST). The draft recounts each usage month from the days not yet
+   invoiced up to its period end, and stamps the invoice on each day and monthly rollup it bills.
+   A stamped month is never recounted.
+3. **Late days carry over.** A day that arrives after its month was billed goes into the next open
+   month's rollup (a storage day as its peak ÷ the days in its own month), so nothing is lost or
+   billed twice. Cancelling an invoice clears its stamps; a month below the minimum invoice amount
+   makes no invoice, so its days carry to the next.
 4. **Rate as today.** The rollup's locked rate and allowance, and
    `max(0, quantity − allowance) × rate`, stay as built (`central/billing/revenue/metering.py`). The
    allowance comes from the plan's base offering, per subscription, never pooled (D-22). One storage
@@ -184,7 +185,7 @@ and 96 on the 30th, the month is billed at 94 and Frappe absorbs about 2.1 %; th
 | D-27 | A day the reading job did not run? | **Decided:** the last reading, marked estimated |
 | D-26 | How the Overview shows AI in INR | **Decided:** one rate per month, above |
 | D-28 | How usage reaches Central | **Decided (17 Nov):** services push the day's value so far, signed; 30-day outbox; Central pulls only as a check |
-| D-29 | Which clock a day uses | **Decided (17 Nov):** UTC days; an invoice with usage is issued from 08:00 IST on the 1st, and a day that arrives later goes on the next invoice |
+| D-29 | Which clock a day uses | **Decided (17 Nov):** UTC days; the monthly draft runs at 08:00 IST on the 1st, after the UTC month closes; a day that arrives later goes on the next invoice |
 | D-30 | How long days are kept | **Decided (17 Nov):** 13 months, then folded into monthly totals |
 
 ## Order
