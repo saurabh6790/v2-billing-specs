@@ -42,8 +42,11 @@ days not yet invoiced.**
   on each day and on each monthly rollup it bills. A stamped month is never recounted.
   A day that arrives later, for example from an outbox catching up after an outage, is billed on
   the next month's invoice. A stamped day is never changed, so no day is billed twice or lost.
-  Cancelling an invoice clears its stamps, so its replacement bills the same days. A month below the
-  minimum invoice amount makes no invoice, so its days stay unstamped and go on the next one.
+  Reissuing an invoice clears the cancelled invoice's stamps, so the replacement bills the same
+  days. A cancel without a reissue keeps them stamped: a refunded customer is not billed for the
+  same usage again. A month whose draft ran without an invoice (below the minimum, or nothing else
+  to bill) is closed, and its days go on the next invoice. An invoice stamps exactly the days and
+  rollups it billed.
 - **A missing day is estimated late, and replaced if the real value comes.** 48 hours after a UTC
   day ends, a subject that was active with no line for it gets the last reading, marked estimated
   (D-27). A real line that arrives later replaces the estimate while the day is not invoiced.

@@ -140,8 +140,9 @@ estimate while the day is not invoiced.
    A stamped month is never recounted.
 3. **Late days carry over.** A day that arrives after its month was billed goes into the next open
    month's rollup (a storage day as its peak ÷ the days in its own month), so nothing is lost or
-   billed twice. Cancelling an invoice clears its stamps; a month below the minimum invoice amount
-   makes no invoice, so its days carry to the next.
+   billed twice. A reissue clears the cancelled invoice's stamps so the replacement bills the same
+   days; a cancel without a reissue keeps them (a refund is not billed again). A month whose draft
+   ran without an invoice (below the minimum) is closed, and its days carry to the next invoice.
 4. **Rate as today.** The rollup's locked rate and allowance, and
    `max(0, quantity − allowance) × rate`, stay as built (`central/billing/revenue/metering.py`). The
    allowance comes from the plan's base offering, per subscription, never pooled (D-22). One storage
