@@ -36,11 +36,12 @@ issued.**
   a Sum meter. A repeated, late or reordered line cannot count twice or lose a day.
 - **Days are UTC.** Every service counts days in UTC, as Grove, S3 and R2 do. A day belongs to the
   calendar month of its UTC date. A request at 1 Nov 02:00 IST (31 Oct 20:30 UTC) is October's.
-- **A month is fixed when its invoice is issued.** The draft made on the billing day (00:00 IST on
-  the 1st, still the last UTC day) shows a running figure. The month's rollup is recomputed from
-  the days and fixed when the invoice is issued on the team's payment day, after the UTC month has
-  closed and late lines have had 48 hours. A payment day of the 1st waits until 12:00 IST. The
-  issued invoice is stamped on the days it used; a stamped day is never changed.
+- **Issued after the UTC month closes; late days carry over.** Invoices are issued on the 1st,
+  a few hours after drafting. An invoice that bills metered usage is issued no earlier than 08:00
+  IST on the 1st, after the UTC month has closed (05:30 IST). Its metered lines are recomputed from
+  the days not yet invoiced up to its period end, and the invoice is stamped on each day it bills.
+  A day that arrives later, for example from an outbox catching up after an outage, is billed on
+  the next month's invoice. A stamped day is never changed, so no day is billed twice or lost.
 - **A missing day is estimated late, and replaced if the real value comes.** 48 hours after a UTC
   day ends, a subject that was active with no line for it gets the last reading, marked estimated
   (D-27). A real line that arrives later replaces the estimate while the day is not invoiced.
@@ -71,6 +72,8 @@ issued.**
   no days, so nothing can be shown, audited or rebuilt per day.
 - **Bill by IST month.** A UTC day would need splitting across two IST months. A storage peak is
   per day and cannot be split honestly, and totals would differ from the customer's own S3 tools.
+- **Hold invoices until late lines have had 48 hours (the 3rd).** Moves credits, notices and the
+  charge for payment days 1 and 2 by two days or more, for a gap that carry-over closes anyway.
 - **One row per hourly reading.** 24 rows per subject per day for no billing gain over the daily
   peak.
 

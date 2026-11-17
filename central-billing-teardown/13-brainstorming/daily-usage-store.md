@@ -136,9 +136,11 @@ estimate while the day is not invoiced.
    Sum = sum of the days. The Overview reads the rollup, at most one job-run behind.
 2. **Draft on the billing day.** The draft made on the 1st (00:00 IST, still the last UTC day)
    carries the running figure.
-3. **Fix at issue.** When the invoice is issued on the payment day, the month is recomputed from
-   the days once more and fixed, after the UTC month has closed and late lines have had 48 hours.
-   A payment day of the 1st waits until 12:00 IST. The invoice is stamped on the days it used.
+3. **Issue after the UTC month closes.** Invoices are issued on the 1st, a few hours after
+   drafting. One that bills metered usage is issued no earlier than 08:00 IST, after the UTC month
+   has closed. Its metered lines are recomputed from the days not yet invoiced up to its period end,
+   and the invoice is stamped on each day it bills. A day that arrives later goes on the next
+   month's invoice, so nothing is lost or billed twice.
 4. **Rate as today.** The rollup's locked rate and allowance, and
    `max(0, quantity − allowance) × rate`, stay as built (`central/billing/revenue/metering.py`). The
    allowance comes from the plan's base offering, per subscription, never pooled (D-22). One storage
@@ -182,14 +184,14 @@ and 96 on the 30th, the month is billed at 94 and Frappe absorbs about 2.1 %; th
 | D-27 | A day the reading job did not run? | **Decided:** the last reading, marked estimated |
 | D-26 | How the Overview shows AI in INR | **Decided:** one rate per month, above |
 | D-28 | How usage reaches Central | **Decided (17 Nov):** services push the day's value so far, signed; 30-day outbox; Central pulls only as a check |
-| D-29 | Which clock a day uses | **Decided (17 Nov):** UTC days; a month is fixed when its invoice is issued |
+| D-29 | Which clock a day uses | **Decided (17 Nov):** UTC days; an invoice with usage is issued from 08:00 IST on the 1st, and a day that arrives later goes on the next invoice |
 | D-30 | How long days are kept | **Decided (17 Nov):** 13 months, then folded into monthly totals |
 
 ## Order
 
 1. Central core (#187): `Service` registry and signed `report` (ported from the unpushed central
    branch `feat/metered-services-platform`, 26 Oct), `Usage Day`, bulk writes, recount job,
-   missing-day fill, fix at issue, retention, and the paged storage bridge.
+   missing-day fill, issue after the UTC close with carry-over, retention, and the paged storage bridge.
 2. Cargo pushes with an outbox; the bridge is removed.
 3. Grove reports AI into the ledger, then AI subscriptions and billing (#186).
 4. Storage price (#188; needs a price from finance).
