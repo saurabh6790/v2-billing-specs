@@ -6,6 +6,14 @@
 
 > **HITL:** decide (1) whether to add eNACH, (2) who is offered it, (3) the max_amount rule, and (4) how long a debit may stay Processing before suspension can apply. Get the open questions below answered by Razorpay before the build starts.
 
+> **Decided (17 Nov 2026):**
+> 1. **Add eNACH, option A.** The debit is created before 09:00 IST on the team's payment day. It is not presented early.
+> 2. **Offered to large INR teams only.** These are teams on the Action Required banner, teams whose last invoice or forecast is above ₹15,000, and teams with Amex, Diners or no card. Revisit after one quarter.
+> 3. **max_amount** is the larger of ₹1,00,000 and 3 × the highest invoice in the last 3 months, or the forecast for a new team. Round it up to the next ₹50,000, and do not go above ₹1,00,00,000. The customer can raise it. At 80% of the limit, ask the customer to register a mandate with a higher limit.
+> 4. **The Processing hold** lasts 5 working days after presentation, and Billing Settings can change it. At the deadline, reconcile with Razorpay. If the result is still unknown, alert operators and keep the hold. Do not suspend on an unknown result.
+> 5. **Suspension stays on the fixed 15th for every method.** A bank-mandate bounce gets no extra grace. Accepted consequence: a team with payment day 10 whose debit bounces near the 14th has about a day to pay by hand. The single re-presentation, at least 3 days after the result, can come after the 15th. The pay link that is sent at once on a bounce is the main recovery.
+> 6. **Working days are Monday to Friday.** Saturdays and Sundays do not count, and there is no bank holiday list. This applies to the Processing hold and to the "result expected by" date shown to the customer. Revisit when Razorpay answers Q7 (which days T+2 counts).
+
 ## Problem
 
 An INR team whose bill after the wallet is above ₹15,000 cannot be debited off-session. It goes to Action Required and must pay each invoice on-session or keep a large wallet. For a team that pays ₹5–6 lakh a month, every month needs a manual payment. A missed payment leads to dunning and suspension.
@@ -91,7 +99,7 @@ An INR team can register an eNACH bank mandate with Razorpay. On the team's paym
    - Mandate cancelled or inactive: mark the method `Cancelled`, `reauth_required`, trip Action Required, send the on-session pay link.
    - Insufficient balance or other retriable reason: send the on-session pay link at once. Present the eNACH debit again once, no sooner than 3 days after the result (Razorpay guidance). Not more than once per invoice, because failed debits cost money (Q2) and can cost the customer bank charges (unverified).
    - Do not fall back to a card or UPI method for a remainder above ₹15,000; it would fail the RBI rule. A secondary method is tried only when the remainder is at or below its ceiling (escalate, don't repeat, #28).
-   - The dunning ladder then runs as today, with dates counted from the result, not from the payment date.
+   - The dunning ladder then runs as today. Suspension stays on the 15th (decision 5).
 8. **max_amount.** Default = the larger of ₹1,00,000 and 3 × the highest invoice in the last 3 months (or the current forecast for a new team), rounded up to the next ₹50,000, not above ₹1,00,00,000. The customer can raise it on the form. Explain on the form that this is a ceiling, not the amount debited. When the forecast reaches 80% of max_amount, ask the customer to register a new mandate with a higher limit. When the remainder is above max_amount, do not present (Razorpay would refuse); trip Action Required and send the pay link and a "register a higher limit" link. A new mandate supersedes the old one, which we cancel after the new one is confirmed (`_retire_superseded_mandates`).
 9. **Who is offered it.** INR teams only. Offer it (a) on the Action Required banner as a third choice, "Auto-debit from your bank account (eNACH)", (b) on the auto-pay surface for teams whose last invoice or forecast is above ₹15,000, and (c) to teams with Amex, Diners or no card (ADR 0023). Hide it from teams below ₹15,000 at first, to limit bounce cost and support load; revisit after one quarter.
 10. **Collection mode.** A team with an active `Bank Mandate` is `Auto Charge`. The wallet still pays first (D-12, #150).
