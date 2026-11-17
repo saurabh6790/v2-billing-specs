@@ -15,8 +15,8 @@ Design: [daily-usage-store.md](../../central-billing-teardown/13-brainstorming/d
 
 **Central keeps one `Usage Day` row per service, subject, meter and UTC day. Each service pushes the
 day's value so far in signed batches, and keeps every day it has not had confirmed for 30 days. The
-monthly `Usage Rollup` is computed from the days, and a month's usage is fixed when its invoice is
-issued.**
+monthly `Usage Rollup` is computed from the days, and each invoice bills, and is stamped on, the
+days not yet invoiced.**
 
 - **Days, not a running total.** A `Usage Day` row holds one subject's value for one meter on one
   UTC day. A Level meter (storage) holds the day's peak. A Sum meter (AI spend, emails) holds the
