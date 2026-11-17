@@ -2,6 +2,8 @@
 
 Date: 2026-10-19 · ADR: [0025](docs/adr/0025-metered-services-report-levels-and-totals-not-events.md)
 
+> **Amended 17 Nov 2026 by [ADR 0026](docs/adr/0026-usage-day-ledger-pushed-daily-values.md).** Usage is kept per UTC day in `Usage Day`. A report line carries a `day` and that day's value so far. Services keep a 30-day outbox. A month is fixed when its invoice is issued. The sections "How storage is counted" (byte-hours), "Time zones" (IST months for Level meters) and "Late reports and closing a period" are superseded where they differ. See [daily-usage-store.md](central-billing-teardown/13-brainstorming/daily-usage-store.md).
+
 ## The goal
 
 Central bills services it does not run. Grove (AI tokens) and Cargo (object storage) come first.

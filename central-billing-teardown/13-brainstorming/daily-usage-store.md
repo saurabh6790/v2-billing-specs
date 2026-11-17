@@ -46,28 +46,42 @@ pulled_until=)`, its Credit Wallet used first. Grove holds no money."
   `max(0, quantity − allowance) × rate` (`central/billing/revenue/metering.py`). It is
   the right place for the monthly figure; it lacks the days under it.
 
-## Design: Usage Day ledger, Usage Rollup from it
+## Design: Usage Day ledger, pushed daily values (ADR 0026)
+
+Built to hold at go-live scale: thousands of buckets now, and more services (AI, email, PDF,
+transfer) on the same path. ADR 0026 amends ADR 0025 ([metered-services.md](../../metered-services.md)).
+
+### Scale
+
+About 10,000 subjects across 4 services, one row per subject, meter and day: about 15 million rows
+a year, 4 to 5 GB with indexes. MariaDB holds that with batched writes and indexes that match the
+queries. The risks at this size are how rows arrive and how the month is computed, not storage.
 
 ### Store
 
-A new DocType **Usage Day**, append-only, one row per subject, meter and day:
+A new DocType **Usage Day**, one row per service, subject, meter and UTC day:
 
 | Field | Meaning |
 |---|---|
-| `team`, `subscription` | Who is billed, and under which subscription |
-| `service` | Storage, AI (later Email, PDF, Transfer) |
-| `resource_type` | The catalog resource it is rated as (Storage, Tokens, AI Usage) |
-| `subject` | The bucket, or the Grove API key hash |
-| `day` | The day the usage happened, in the source's time zone (UTC for Grove; IST for storage samples) |
-| `quantity`, `unit` | GB-day for storage (bytes ÷ 10⁹, D-23), tokens or requests for AI |
-| `source_amount`, `source_currency` | Grove's USD cost for the day, the price billed (D-20) |
-| `source_ref` | Grove drain id + key + day, or the storage sample id: the unique key |
-| `landed_at` | When Central stored it, to bill by landing window |
-| `invoice` | Set when billed; never changed after |
+| `service`, `meter` | The `Service` record and its `Service Meter` key (ADR 0025 registry) |
+| `team`, `subscription` | Who is billed, and under which subscription (from `Team Service`) |
+| `resource_type` | The catalog resource it is rated as (Storage, AI Usage) |
+| `subject` | The bucket, or the Grove team and model |
+| `day` | The UTC day the usage happened |
+| `aggregation` | Level (the day's peak) or Sum (the day's total), from the meter |
+| `quantity`, `unit` | GB for storage (bytes ÷ 10⁹, D-23); tokens or requests for AI |
+| `source_amount`, `source_currency` | Grove's USD cost for the day (D-20) |
+| `as_of` | When the service took the reading (UTC), the order guard for Sum meters |
+| `estimated` | Set when Central filled a missing day (D-27) |
+| `landed_at` | When Central last wrote the row |
+| `invoice` | Set when the invoice that used the day is issued; never changed after |
 
-Unique on `source_ref`, so a re-pull or a retried sample writes nothing twice.
-Corrections are new rows with a negative quantity or amount (Grove's Usage
-Correction maps to one), never edits.
+- Unique on (service, subject, meter, day). A repeated line updates the same row or nothing.
+- Written in bulk: one statement per report batch, not one document per line. A Level row keeps
+  the higher of its value and the new one; a Sum row takes the value with the newer `as_of`.
+- A row with an `invoice` is never changed. No role may create, write or delete rows in Desk.
+- Indexes: (subscription, day) for the recount, (invoice) for audit, (team, day) for the daily chart.
+- Kept 13 months, then folded into monthly totals. The issued invoice in ERPNext is the legal record.
 
 ### How other object stores bill storage (for D-24)
 
@@ -78,33 +92,57 @@ Correction maps to one), never edits.
 | Backblaze B2 | Byte-hours | Bills nothing | None |
 | Wasabi | GB-month | 1 TB monthly minimum | 90 days (pay as you go) |
 
-Central can only read Cargo's current size, so it follows R2: read every hour, keep the
-day's peak on the Usage Day, and bill GB-month = sum of daily peaks ÷ days in the
-month. A day on which the bucket held 0 bytes bills 0. No minimum duration.
+Garage gives only the current size, so storage follows R2: Cargo samples each bucket every few
+minutes, keeps the day's peak, and reports it; the Usage Day holds that peak, and GB-month = sum
+of daily peaks ÷ days in the month. A day on which the bucket held 0 bytes bills 0. No minimum
+duration.
 
-### Collect
 
-- **Storage:** an hourly job reads each bucket; one Usage Day per bucket per day keeps
-  that day's peak GB (GB-day). An empty bucket gives 0. A day the job did not run is
-  D-27.
-- **AI:** an hourly job asks Grove for the landing window since the last pull, per
-  team, and stores one Usage Day per team, model and UTC day from `daily_summary`.
-  Billing by landing window means a late drain goes on the next invoice, not twice.
-  Pull at least daily, so nothing reaches Grove's 90-day purge unstored.
+### Collect: services push, with an outbox
+
+- **Report.** Each service sends signed batches to `central.billing.api.metering.report` (ADR 0025
+  signature and subject lookup), at most 1,000 lines a call, hourly by default. A line is
+  `{subject, meter, day, value, as_of}`; `value` is the day's value so far (the peak for a Level
+  meter, the total for a Sum meter), never a change since the last report.
+- **Cargo** reads Garage's counters locally every few minutes, keeps each bucket's day peak, and
+  pushes once an hour per region. **Grove** pushes per team, model and UTC day from its Usage
+  Records (#186).
+- **Outbox.** A service keeps every day not yet confirmed by Central for at least 30 days, and each
+  report carries all unconfirmed days. If Central is down, the service keeps measuring; the next
+  accepted report fills every day in full. Cargo adds a small outbox table; Grove's Usage Records
+  (90 days) already serve.
+- **Bridge.** Until Cargo pushes, a Central job reads buckets in pages (fanned out, each bucket
+  isolated) and writes the same rows.
+- **Checks.** Central pulls once a day as a reconciliation check (Grove's landing-window usage,
+  Cargo's bucket usage). A service silent for twice its cadence raises an operator alert.
+
+### Days are UTC
+
+Every service counts days in UTC, as Grove, S3 and R2 do. A day belongs to the month of its UTC
+date, so a request at 1 Nov 02:00 IST (31 Oct 20:30 UTC) is billed in October. Whole days are the
+unit, so no usage is split or counted twice across a month boundary.
+
+### Missing days
+
+48 hours after a UTC day ends, one set-based job gives every subject that was active that day with
+no row the last reading, marked `estimated` (D-27). A real line that arrives later replaces the
+estimate while the day is not invoiced.
 
 ### Bill
 
-At the monthly run, per team and resource type:
-
-1. Sum the Usage Days not yet invoiced whose `day` falls in the period (storage) or
-   that landed in the period (AI, matching Grove's contract).
-2. Write the monthly Usage Rollup from that sum (Authoritative: the days are the
-   truth). The locked rate and allowance stay as today.
-3. `metered_line_items` bills `max(0, monthly quantity − allowance) × rate`, as now.
-4. Stamp the invoice on the Usage Days it used.
-
-The allowance ("bundled") comes from the subscription's Plan Includes row for that
-resource type: the plan's base offering, per subscription, never pooled (D-22).
+1. **Recount what changed.** A report marks its subscription-month as changed. A paged background
+   job recomputes only changed months, one grouped query per page, and writes the monthly
+   `Usage Rollup` (Authoritative): Level = sum of daily peaks ÷ days in the month (GB-month, as R2);
+   Sum = sum of the days. The Overview reads the rollup, at most one job-run behind.
+2. **Draft on the billing day.** The draft made on the 1st (00:00 IST, still the last UTC day)
+   carries the running figure.
+3. **Fix at issue.** When the invoice is issued on the payment day, the month is recomputed from
+   the days once more and fixed, after the UTC month has closed and late lines have had 48 hours.
+   A payment day of the 1st waits until 12:00 IST. The invoice is stamped on the days it used.
+4. **Rate as today.** The rollup's locked rate and allowance, and
+   `max(0, quantity − allowance) × rate`, stay as built (`central/billing/revenue/metering.py`). The
+   allowance comes from the plan's base offering, per subscription, never pooled (D-22). One storage
+   line per team lists each bucket in its details.
 
 ### Show
 
@@ -143,10 +181,16 @@ and 96 on the 30th, the month is billed at 94 and Frappe absorbs about 2.1 %; th
 | D-24 | A day with nothing stored? | **Decided:** bill only what is stored, as S3 does; an empty bucket bills nothing |
 | D-27 | A day the reading job did not run? | **Decided:** the last reading, marked estimated |
 | D-26 | How the Overview shows AI in INR | **Decided:** one rate per month, above |
+| D-28 | How usage reaches Central | **Decided (17 Nov):** services push the day's value so far, signed; 30-day outbox; Central pulls only as a check |
+| D-29 | Which clock a day uses | **Decided (17 Nov):** UTC days; a month is fixed when its invoice is issued |
+| D-30 | How long days are kept | **Decided (17 Nov):** 13 months, then folded into monthly totals |
 
 ## Order
 
-1. Usage Day ledger and storage writing to it (#187).
-2. AI pull into the ledger, then AI subscriptions and billing (#186).
-3. Storage price and unit (#188; needs a price from finance).
-4. Bundled transfer (#189).
+1. Central core (#187): `Service` registry and signed `report` (ported from the unpushed central
+   branch `feat/metered-services-platform`, 26 Oct), `Usage Day`, bulk writes, recount job,
+   missing-day fill, fix at issue, retention, and the paged storage bridge.
+2. Cargo pushes with an outbox; the bridge is removed.
+3. Grove reports AI into the ledger, then AI subscriptions and billing (#186).
+4. Storage price (#188; needs a price from finance).
+5. Bundled transfer (#189).

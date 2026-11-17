@@ -4,6 +4,13 @@
 **Area:** central/billing/revenue/metering.py, central/billing/revenue/storage_usage.py, new DocType Usage Day
 **Source:** [CB-48](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).
 
+> **Decided (17 Nov 2026):** [ADR 0026](../docs/adr/0026-usage-day-ledger-pushed-daily-values.md). The ledger is built for go-live scale (thousands of buckets, more services).
+> - **D-28:** each service pushes the day's value so far in signed batches and keeps an outbox of unconfirmed days for 30 days, so a Central outage loses nothing. Central pulls only as a daily check.
+> - **D-29:** days are UTC. A month's usage is fixed when its invoice is issued.
+> - **D-30:** days are kept 13 months.
+> - **Build:** start fresh from develop. Port the `Service` registry, the signed `report` endpoint and the per-bucket storage line from the unpushed central branch `feat/metered-services-platform` (26 Oct). Its byte-hour integration is not used.
+> - **Scope:** this issue is the Central core. Cargo's reporter and outbox are separate work in frappe/cargo. Until then, a paged Central bridge reads the buckets.
+
 ## Problem
 
 Central keeps one running monthly row per metered subscription. The days under it are not stored, so usage cannot be shown per day, audited, or compared with a bundle until the month is over.
