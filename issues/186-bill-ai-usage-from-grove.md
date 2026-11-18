@@ -6,6 +6,8 @@
 
 > **Decided (9 Nov 2026):** D-20, Grove's USD price. D-21, converted at the billing day's rate. D-26, one rate per month: the billing day's rate (1st, ERPNext Currency Exchange) is fixed for the month that starts and used by the Overview, the AI price list and that month's invoice.
 
+> **Decided (18 Nov 2026), [ADR 0027](../docs/adr/0027-ai-usage-billed-from-grove-landing-days.md):** count by Grove's landing day; the model is a `dimension` column on Usage Day; Central pulls hourly until Grove pushes; with no rate on the 1st, the latest earlier ERPNext rate is used and its date printed; usage before the deploy day is stored written off, not billed; one PR with the Overview.
+
 ## Problem
 
 Customers use AI and no invoice ever includes it. Grove holds no money and expects Central to bill; Central skips AI on the belief that Grove is prepaid.
