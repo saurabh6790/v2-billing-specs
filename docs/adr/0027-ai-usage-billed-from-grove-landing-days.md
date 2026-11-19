@@ -30,22 +30,28 @@ total of a billed day. The ledger refuses that change, so the usage would never 
    AI stores the model there. Storage leaves it empty. A new Grove model needs no setup.
 3. **One meter, `cost`, in USD.** A Sum meter, unit USD, value in nano-USD (divisor 10⁹), which is
    Grove's own precision. The meter may be negative (a new `allow_negative` check on Service Meter).
-4. **Central pulls until Grove pushes.** An hourly bridge reads each AI team's landing windows for
-   today and yesterday (UTC) from `grove.api.usage.usage`, in pages like the storage bridge, and
-   writes one day per team and model. A run never needs more than the last two days, because a
-   landing day is final once it ends. When Grove pushes signed reports (ADR 0026), the bridge is
-   switched off with `Service.central_reads`.
+4. **Central pulls until Grove pushes.** An hourly bridge reads each AI team's landing windows from
+   `grove.api.usage.usage`, in pages like the storage bridge, and writes one day per team and
+   model. Each AI Team Service keeps the landing day it was last read up to. A run reads every day
+   from that date through today (UTC), at most seven days at a time, and moves the date only when
+   the team's read succeeded. So an outage or a late subscription is caught up on the next run. A
+   team with no date starts at `bill_from` or its AI start, whichever is later. When Grove pushes
+   signed reports (ADR 0026), the bridge is switched off with `Service.central_reads`.
 5. **One rate per month.** A new record, Monthly Exchange Rate (month, from and to currency, rate,
-   source, fetched at), keeps the USD→INR rate. On the 1st, before the draft, Central reads the
-   ERPNext Currency Exchange for USD→INR on or before the 1st and stores it. It is fixed for that
-   month. The Overview, the AI price list and that month's invoice use it (D-26). If ERPNext has no
+   rate date, source), keeps the USD→INR rate. Central stores it as soon as ERPNext has a Currency
+   Exchange dated the 1st. Before then, the hourly recount uses the latest earlier rate without
+   storing or locking it. The month's draft (08:00 IST on the 1st of the next month) stores and
+   locks whatever ERPNext has by then. It is fixed for that month. The Overview, the AI price list and that month's invoice use it (D-26). If ERPNext has no
    rate on the 1st, Central takes its latest earlier USD→INR rate and stores that rate's date with
    it; the invoice line prints the date. Only when ERPNext has no USD→INR rate at all does an INR
    team with AI usage fail its draft, and the readiness check reports that before the 1st.
 6. **Rating.** Each AI subscription-month-model gets its own Usage Rollup (the rollup gets the same
    `dimension` field). The quantity is the USD cost. The rate is 1 for a USD team, or the month's
-   rate for an INR team, locked when the rollup is first written. No allowance. The invoice has one
-   line per model: "AI · <model>", quantity in USD, rate, amount, and for INR "at ₹<rate> per US$1".
+   rate for an INR team, locked on the rollup with the rate's date once the rate is stored. No
+   allowance. The invoice has one line per model: "AI · <model>", quantity in USD, rate, amount,
+   and for INR the rate and its date. No line is ever negative: a model that nets below zero for
+   the month bills nothing and carries its credit into that model's next month, as below-minimum
+   usage carries. ERPNext refuses negative line rates by default.
 7. **Every AI team has a subscription.** An AI plan in the AI Tokens category. A patch subscribes
    the active AI Team Services. The "AI is prepaid at Grove" skip in Team Service is removed.
 8. **Usage before billing starts is kept, not billed.** `Service.bill_from` is the first landing day
@@ -59,8 +65,9 @@ total of a billed day. The ledger refuses that change, so the usage would never 
 
 - AI is billed in arrears on the monthly invoice, wallet first, like other metered usage.
 - The invoice and the Overview can differ at a month boundary by the records that landed late.
-- Central reads Grove once per AI team per hour for two days of windows. At thousands of teams this
-  is the load ADR 0026 moves to Grove's push.
+- Central reads Grove once per AI team per hour, usually for two days of windows. At thousands of
+  teams this is the load ADR 0026 moves to Grove's push.
+- A credit for a model the team stops using stays unused until the team uses that model again.
 - An INR team's AI cost depends on one stored rate per month, which can be older than the 1st when
   ERPNext had none that day; the line shows the rate's date.
 - AI usage before the deploy day is never charged.
