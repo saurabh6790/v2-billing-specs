@@ -38,13 +38,16 @@ total of a billed day. The ledger refuses that change, so the usage would never 
    team with no date starts at `bill_from` or its AI start, whichever is later. When Grove pushes
    signed reports (ADR 0026), the bridge is switched off with `Service.central_reads`.
 5. **One rate per month.** A new record, Monthly Exchange Rate (month, from and to currency, rate,
-   rate date, source), keeps the USD→INR rate. Central stores it as soon as ERPNext has a Currency
-   Exchange dated the 1st. Before then, the hourly recount uses the latest earlier rate without
-   storing or locking it. The month's draft (08:00 IST on the 1st of the next month) stores and
-   locks whatever ERPNext has by then. It is fixed for that month. The Overview, the AI price list and that month's invoice use it (D-26). If ERPNext has no
-   rate on the 1st, Central takes its latest earlier USD→INR rate and stores that rate's date with
-   it; the invoice line prints the date. Only when ERPNext has no USD→INR rate at all does an INR
-   team with AI usage fail its draft, and the readiness check reports that before the 1st.
+   rate date, source), keeps the USD→INR rate. Central reads it itself from the rate API ERPNext
+   uses, Frankfurter v2 (`/rate/USD/INR?date=<1st>`, no key; the base URL is a Billing Settings
+   field), and does not depend on ERPNext's Currency Exchange. The month's rate is the API's rate
+   for the 1st. It is kept from the 2nd (UTC), or by the month's draft (08:00 IST on the 1st of the
+   next month), whichever comes first. Before then, the hourly recount uses it without keeping or
+   locking it, and reads it at most once an hour. It is fixed for that month. The Overview, the AI
+   price list and that month's invoice use it (D-26). If the API gives no rate and the month's
+   rate was never kept, Central uses the latest kept rate of an earlier month and the invoice line
+   prints that rate's date. Only when no rate was ever kept does an INR team with AI usage fail
+   its draft, and the readiness check reports that before the 1st.
 6. **Rating.** Each AI subscription-month-model gets its own Usage Rollup (the rollup gets the same
    `dimension` field). The quantity is the USD cost. The rate is 1 for a USD team, or the month's
    rate for an INR team, locked on the rollup with the rate's date once the rate is stored. No
@@ -68,8 +71,8 @@ total of a billed day. The ledger refuses that change, so the usage would never 
 - Central reads Grove once per AI team per hour, usually for two days of windows. At thousands of
   teams this is the load ADR 0026 moves to Grove's push.
 - A credit for a model the team stops using stays unused until the team uses that model again.
-- An INR team's AI cost depends on one stored rate per month, which can be older than the 1st when
-  ERPNext had none that day; the line shows the rate's date.
+- An INR team's AI cost depends on one stored rate per month, taken from a public rate API. When
+  the API is down at the draft, the rate can be an earlier month's; the line shows the rate's date.
 - AI usage before the deploy day is never charged.
 
 ## Rejected
