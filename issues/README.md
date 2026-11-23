@@ -361,6 +361,7 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [186](186-bill-ai-usage-from-grove.md) | AI usage is never billed: Central thinks Grove is prepaid, Grove expects Central to bill in arrears | AFK | P1 | M | CB-46 |
 | [188](188-storage-price-and-unit.md) | Object storage is metered but priced at zero, and its GiB figure is labelled GB | HITL | P2 | S | CB-47 |
 | [189](189-bundled-transfer-unmetered.md) | Every server promises 1 TB of transfer a month, and nothing measures transfer | HITL | P3 | S | CB-49 |
+| [197](197-extra-ipv4-billed-per-day.md) | A server's plan cannot include an IPv4 address; every address is billed on its own | AFK | P2 | M | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
 - **#146** builds on **#125** (record why setups and top-ups failed).

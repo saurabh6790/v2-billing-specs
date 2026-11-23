@@ -6,7 +6,7 @@
 
 > **Decided (9 Nov 2026):** D-23, GB (10⁹). D-22, any included amount comes from the plan's base offering.
 >
-> **HITL:** needs a Storage price from finance.
+> **Decided (19–23 Nov 2026, user):** Storage is $25 a TB-month ($0.025 a GB-month) and ₹2.5 a GB-month. A server's backup bucket is billed for what it holds above its own plan's Storage, per server and per day. #188 covers both kinds of bucket. Snapshot pricing is kept aside. The design is open: whatever a server's plan includes is its bundle, and usage of the same resource above it bills. IPv4 ([#197](197-extra-ipv4-billed-per-day.md)) and transfer ([#189](189-bundled-transfer-unmetered.md)) follow on the same mechanism.
 
 ## Problem
 
@@ -42,6 +42,20 @@ A (D-23 decided).
 - [ ] A Storage Catalog Rate exists for INR and USD before any external team stores data.
 - [ ] Bytes convert to the billed unit with one constant, and the label matches it.
 - [ ] Existing rollups (internal, rate 0) are left as they are.
+
+## Found on 19 Nov 2026
+
+- The GB unit already shipped with #187: bytes convert at 10⁹ (`BYTES_PER_GB`) and the line says GB.
+- A paid VM plan that includes Storage gets a backup bucket that Pilot creates directly in Cargo with no cap (`integrations/pilot.py:create_bundled_bucket`). It is not a Team Service, so the hourly read never reads it and it is never billed. Production: 4 live VMs on such plans; the `vm-*` plans include 20 to 640 GB.
+- Remote Storage is Live-priced, and a Live rollup carried no allowance, so a server's included storage could not apply.
+
+## Design (agreed 23 Nov 2026)
+
+- **The bundle is the plan.** A server plan's `Plan Includes` row for a resource type is what the server gets.
+- **Usage Day keeps the measured quantity and the bundle.** A new `included` field holds what the plan included that day, read from the server's open billing segment.
+- **The month:** a Level meter (held: GB, addresses) bills each day above that day's bundle; a Sum meter (used up: transfer) bills the month above the bundle, scaled to the days the plan ran. The rollup keeps the measured quantity and, as its allowance, what the bundle covered; the line shows "used · billed over included".
+- A Live family keeps its live rate and now applies a counted allowance.
+- A server's backup bucket is listed from its servers (bucket name from tenant, region and server) and billed on the server's subscription. A paused or ended server has no open segment, so its bucket is not read.
 
 ## Dependencies
 

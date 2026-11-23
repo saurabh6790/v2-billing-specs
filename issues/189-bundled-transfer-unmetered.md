@@ -8,6 +8,8 @@
 >
 > **HITL:** choose B now or wait for A.
 
+> **Update (23 Nov 2026, user):** the bundle mechanism from #188 applies. A plan includes Transfer (for example 10 TB), a meter writes each server's daily egress as a Sum Usage Day with the plan's Transfer as `included`, and the month above the bundle bills at $1 a TB. Still needs a per-VM egress reading and a Transfer price.
+
 ## Problem
 
 An included amount with no meter can be neither enforced nor shown.

@@ -1,0 +1,29 @@
+# 197 — A server's plan cannot include an IPv4 address; every address is billed on its own
+
+**Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** M · **Labels:** `type:feature` `priority:p2` `area:metering`
+**Area:** central/billing/catalog/public_ips.py, central/billing/revenue/bundles.py, the Usage Day ledger
+**Source:** user request, 23 Nov 2026, during #188.
+
+> **Decided (23 Nov 2026, user):** use the bundle mechanism from #188. A server plan includes IP (for example 1). Addresses are counted per server per day; each day bills the addresses above the bundle. Billing moves from per hour to per day.
+
+## Problem
+
+Each public IPv4 address is its own subscription at $2 (₹170) a month, opened when Atlas reports it and billed by the hour. A plan cannot include an address, so "one IP comes with the server, an extra one is charged" cannot be sold.
+
+## What we want
+
+- A server plan's `Plan Includes` row for IP is the bundle.
+- A daily reading writes one Level Usage Day per server: the addresses it held that day as `quantity`, the plan's IP as `included`, on the server's subscription.
+- The month bills each day's addresses above the bundle at the IP rate per address-month. The line shows used, included and billed.
+- The per-address subscriptions stop for servers moved to the daily count, with no day billed twice and none missed.
+
+## Acceptance criteria
+
+- [ ] A server whose plan includes 1 IP and that holds 1 address all month bills nothing for IPs.
+- [ ] A second address held for 10 days of a 30-day month bills 10/30 of an address-month.
+- [ ] A resize to a plan with a different IP bundle applies from that day.
+- [ ] The switch from per-address subscriptions bills every day once.
+
+## Dependencies
+
+#188 (bundle mechanism). Price: $2 / ₹170 per address-month (unchanged).
