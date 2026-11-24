@@ -362,11 +362,14 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [188](188-storage-price-and-unit.md) | Object storage is metered but priced at zero, and its GiB figure is labelled GB | HITL | P2 | S | CB-47 |
 | [189](189-bundled-transfer-unmetered.md) | Every server promises 1 TB of transfer a month, and nothing measures transfer | HITL | P3 | S | CB-49 |
 | [197](197-extra-ipv4-billed-per-day.md) | A server's plan cannot include an IPv4 address; every address is billed on its own | AFK | P2 | M | — |
+| [204](204-central-ready-for-pushed-usage.md) | Central cannot tell a service which usage line it refused, and nothing notices when a service stops reporting | HITL | P2 | M | — |
+| [205](205-cargo-pushes-bucket-usage.md) | Cargo keeps no usage history and sends Central nothing; a missed hourly read loses the day | HITL | P2 | M | — |
+| [206](206-grove-pushes-ai-usage.md) | Grove sends Central no AI usage; Central pulls it, and a missed pull waits for the next one | HITL | P2 | M | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
 - **#146** builds on **#125** (record why setups and top-ups failed).
 - **#150** (Prepaid copy) ships before or with **#148** (how you pay).
-- **Metered services (D8):** #187 (per-day usage store) first, then #186 (bill AI from Grove; export Grove's Revenue report before its 90-day purge), #188, #189. Design: [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md).
+- **Metered services (D8):** #187 (per-day usage store) first, then #186 (bill AI from Grove; export Grove's Revenue report before its 90-day purge), #188, #189. Then the push from ADR 0026: #204 (Central reply and checks) first, then #205 (Cargo) and #206 (Grove), which can run in parallel. Metered billing is finished before the other pending issues. Design: [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md).
 - **Checkpoint 3:** #175 (pause keeps charging) is P1 and needs no decision. #176 (stopped servers bill disk only) follows #175. #179 (record refusals) is needed to measure #147.
 
 ## Notes
