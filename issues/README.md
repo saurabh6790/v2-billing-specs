@@ -4,7 +4,7 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 
 **Targets:** Demo 30 Jun 2026 · Feature-complete 31 Jul 2026.
 
-**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **post** = post-launch.
+**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **post** = post-launch.
 
 | # | Slice | Type | Blocked by | Milestone |
 |---|-------|------|-----------|-----------|
@@ -371,6 +371,22 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 - **#150** (Prepaid copy) ships before or with **#148** (how you pay).
 - **Metered services (D8):** #187 (per-day usage store) first, then #186 (bill AI from Grove; export Grove's Revenue report before its 90-day purge), #188, #189. Then the push from ADR 0026: #204 (Central reply and checks) first, then #205 (Cargo) and #206 (Grove), which can run in parallel. Metered billing is finished before the other pending issues. Design: [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md).
 - **Checkpoint 3:** #175 (pause keeps charging) is P1 and needs no decision. #176 (stopped servers bill disk only) follows #175. #179 (record refusals) is needed to measure #147.
+
+## Leak audit (LA)
+
+From the [central billing leak audit](../billing-leak-audit.md) of 23 Nov 2026: each bug of the press billing leak audit, checked against central `b581679c` by reading the code. No probe was run yet.
+
+| # | Slice | Type | Priority | Size |
+|---|-------|------|----------|------|
+| [198](198-unrecorded-trial-server-runs-free.md) | A free-trial server whose site never reports runs free with no end date | AFK | P1 | S |
+| [199](199-nonpayment-suspension-leaves-services-on.md) | Suspension for an unpaid invoice stops servers but leaves AI keys and storage buckets working | AFK | P1 | S |
+| [200](200-unpriced-ipv4-never-retried.md) | A public IPv4 that has no price when Atlas reports it is never billed | AFK | P2 | S |
+| [201](201-validate-commitment.md) | A Commitment has no validation: no start date gives a discount with no end | AFK | P2 | S |
+| [202](202-trial-plan-deactivation-changes-billing.md) | Deactivating a trial plan changes how converted trials on it are billed | AFK | P3 | S |
+| [203](203-server-team-edit-splits-billing.md) | Editing a server's team in Desk leaves the old team billed | AFK | P3 | S |
+
+- **#198 and #199 first.** Each is small and stops an open leak.
+- **#200** follows #197, or applies its rule to the daily IPv4 count if #197 ships first.
 
 ## Notes
 

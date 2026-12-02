@@ -4,6 +4,8 @@
 **Area:** frappe/cargo: cargo/object_storage (new sampler, outbox and reporter), Cargo Settings, docs/central-contract.md. frappe/central: central/billing/revenue/service_reports.py, central/services/doctype/team_service/team_service.py
 **Source:** ADR 0026 (17 Nov 2026), [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md) "Collect: services push, with an outbox". Code read at cargo `87e8133` (develop) and central `18e7b124`.
 
+> **Decided (24 Nov 2026, user):** Central sends the report secret through `cargo.api.webhooks.configure`; the sample interval is a Cargo Settings value, default 15 minutes; Central keeps a deleted bucket's subject for 2 days (resolved from its own Usage Days, no new table).
+
 > **Decided (ADR 0026, D-28):** Cargo reads Garage locally every few minutes, keeps each bucket's peak for the UTC day, and pushes once an hour to `central.billing.api.metering.report`, signed with the storage `Service` secret. It keeps every day Central has not confirmed for at least 30 days. Central's hourly read stays only until this ships.
 
 ## Problem
@@ -14,7 +16,7 @@
 - **Central would refuse some lines Cargo sends.** `accept_report` takes only subjects that are a Team Service with a subscription (`service_reports.py:32`, `team_service.py:244-255`):
   - A server's backup bucket (#188) has no Team Service, so its lines are "unknown subject". The day's bundle (`Usage Day.included`) is set only by the bridge (`storage_bridge.py:172`).
   - A deleted bucket loses its Team Service with the bucket (`team_service.py:80-90`), so the last day's peak sent after the delete is refused.
-  - Buckets Atlas creates are never billed and are refused for good.
+  - Buckets Atlas creates are never billed. They come back "unknown subject" with `retry` true (decision c3), so the outbox resends them until its 30-day window drops them.
 
 ## What we want
 
@@ -34,7 +36,7 @@
 
 - `accept_report` takes a server's backup bucket as a subject when the server billed on the line's day, and sets that day's bundle on the line, as the bridge does (`bundled_buckets.billed_subjects_of(service, day)`, `storage_bridge._bundled_reading`). A report can carry several days, so subjects are resolved per day.
 - A line for a bucket deleted that day or the day before is still taken, on the subscription the bucket billed. Proposal: keep the deleted bucket's subject (name, team, subscription) for 2 days.
-- A line for a bucket Central does not bill is refused with `retry` false.
+- A line for a bucket Central does not bill is refused as "unknown subject" with `retry` true (decision c3, #204); the outbox drops it after 30 days.
 - After Cargo has pushed for a week in a region with no alert from #204, turn `Service.central_reads` off for storage.
 
 ## Decisions needed
@@ -50,7 +52,7 @@
 - [ ] A report sent twice changes nothing in Central.
 - [ ] A deleted bucket's last day reaches Central and bills.
 - [ ] A server's backup bucket is accepted and its Usage Day carries the day's included storage.
-- [ ] An Atlas bucket's line is refused with `retry` false and is not sent again.
+- [ ] An Atlas bucket's line is refused as "unknown subject" and drops out of the outbox after 30 days.
 - [ ] Tests in Cargo mock Garage and Central; tests in Central cover the new subjects.
 
 ## Dependencies

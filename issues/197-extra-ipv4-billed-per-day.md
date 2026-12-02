@@ -4,6 +4,8 @@
 **Area:** central/billing/catalog/public_ips.py, central/billing/revenue/bundles.py, the Usage Day ledger
 **Source:** user request, 23 Nov 2026, during #188.
 
+> **Decided (26 Nov 2026, user), supersedes the bundle part below:** IPv4 is not bundled (a server holds at most one address today); IPv6 stays free. Each UTC day a billed server held an address at any moment writes one Level Usage Day on the server's subscription (included 0), billed at the current IP Catalog Rate per address-month ÷ days in the month, like storage (no price lock). A trial server's address is free until the trial converts. A day with no IP price is still written; the draft holds the invoice and readiness alerts (folds in #200). The per-address subscriptions close at 00:00 UTC on the day the cutover patch runs.
+
 > **Decided (23 Nov 2026, user):** use the bundle mechanism from #188. A server plan includes IP (for example 1). Addresses are counted per server per day; each day bills the addresses above the bundle. Billing moves from per hour to per day.
 
 ## Problem

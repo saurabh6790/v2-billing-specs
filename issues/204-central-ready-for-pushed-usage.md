@@ -4,6 +4,8 @@
 **Area:** central/billing/revenue/service_reports.py, central/services/doctype/service, central/billing/platform/alerts.py, central/billing/revenue/storage_bridge.py, central/billing/revenue/grove_bridge.py
 **Source:** ADR 0026 (17 Nov 2026), [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md) "Checks". Code read at central `18e7b124`.
 
+> **Decided (24 Nov 2026, user):** tolerance 1 % for storage and 0.01 USD per team, model and day for AI; a difference only alerts, the check writes no usage; Central keeps its storage samples in a small table for 7 days.
+
 > ADR 0026 decided that each service pushes the day's value so far, and that "Central pulls once a day as a reconciliation check" and "a service silent for twice its cadence raises an operator alert". #187 built the ledger and the signed `report` endpoint, but not the checks. This issue is the Central part that #205 (Cargo) and #206 (Grove) need before they push.
 
 ## Problem

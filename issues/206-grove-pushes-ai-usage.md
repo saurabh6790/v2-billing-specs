@@ -4,6 +4,8 @@
 **Area:** frappe/grove: grove/billing (new reporter and outbox), Grove Settings, grove/billing/README.md. frappe/central: Service `ai` settings only
 **Source:** ADR 0026 (17 Nov 2026), ADR 0027 (18 Nov 2026) point 4 "Central pulls until Grove pushes". Code read at grove `e1dcd85` (main; there is no develop branch locally) and central `18e7b124`.
 
+> **Decided (24 Nov 2026, user):** Central sends the report secret to Grove through a new control endpoint; the days re-sent each run are a Grove Settings value, default 3; a correction with no model is sent as `""`.
+
 > **Decided (ADR 0026, ADR 0027):** Grove pushes per team, model and UTC landing day, the day's cost so far, signed with the `ai` Service secret. AI is billed by landing day: the UTC date a Usage Record was created in Grove, not the day it was served. When Grove pushes, Central turns `Service.central_reads` off for `ai` and its hourly bridge stops.
 
 ## Problem
