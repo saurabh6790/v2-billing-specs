@@ -2,6 +2,8 @@
 
 Date: 2026-08-10
 
+Status: decisions 1 and 2, and the INR rows of decision 3, are replaced by [ADR 0029](0029-razorpay-default-for-inr-stripe-for-usd.md).
+
 [ADR 0022](0022-stripe-primary-razorpay-carries-the-rest.md) reached the right routing and wrote
 down the wrong reasons for it. Checked against Stripe's own documentation, three of its premises are
 false, and one of them inverts the argument the decision rests on:
