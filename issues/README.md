@@ -177,6 +177,23 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [231](231-console-private-cluster-surfaces.md) | Console: pick a private cluster, see what the metal costs | AFK | — | **PVC** |
 | [232](232-node-inventory-reconciliation-atlas-ask.md) | Reconcile declared node inventory against Atlas (needs an Atlas change first) | Blocked | — | **PVC** |
 
+## Priority (7 Dec 2026)
+
+After checking every open issue against central develop (8e38cc1d). Done and obsolete issues are marked in the table above. Partly done issues list what is left in their Status section once rewritten.
+
+| Priority | Issues | Why |
+|---|---|---|
+| **P0: losing or overcharging money** | #235 bill to date (ADR first), #199 suspension leaves AI keys and storage on, #198 trial server that never reports runs free, #176 stopped server bills in full, #120 Razorpay UPI ₹1 authorisation is not refunded | Real money now |
+| **P1: payment safety and operations** | #131 (reprocess a webhook from Desk), #132 (refunds made in the gateway dashboard), #134 (dispute alerts, `funds_withdrawn`), #129 (Stripe card detach, `automatically_updated`), #145 (last two alert paths to Raven), #203, #201, #167 (payment link, Cancel effects) | The rest of the money path, and operator actions |
+| **P1: INR collection** | #190 eNACH above ₹15,000 | Large INR bills are not auto-debited (HITL) |
+| **P2: add-on allowances** | #214, #215, #216, #217, #218, #220, #221, #219, #222, #223, #224 | New product behind a flag |
+| **P2: customer billing pages** | #156, #185, #159, #164, #165, #163, #168, #158 | Bugs and misleading screens |
+| **P2: accuracy and records** | #194, #195, #192 (finance decision), #202, #179, #180, #206 (Grove PR #116), #189, #137, #133, #135, #138 | Correctness that rarely bites |
+| **P3: polish** | #153, #160, #161, #162, #169, #171, #172, #173, #174, #177, #181, #182, #184, #196, #124, #125, #123 | Wording, accessibility, Desk comfort |
+| **Needs a decision** | #143, #117, #119, #122, #127 | Product or security decisions |
+| **Rewrite before building** | #226 to #232 (Atlas Instance is now Region), #110, #126, #178 | The issue text no longer matches the code |
+| **Later** | #92 to #105 simulator gaps, #225, #231 | No current pressure |
+
 ## Atlas Integration milestone (AT)
 
 Wires the per-cluster reality into billing, **agentless**
