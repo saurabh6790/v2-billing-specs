@@ -406,12 +406,13 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [211](211-dispute-pack.md) | Operators cannot assemble the evidence behind a disputed metered charge | AFK | P2 | S | — |
 | [233](233-sync-customer-without-billable-activity.md) | Send a team's customer, address and contact to ERPNext without waiting for a subscription or invoice | AFK | P1 | S | — |
 | [234](234-operator-settles-an-invoice-now.md) | An operator settles one invoice now, with a payment method the team has | AFK | P1 | M | — |
+| [235](235-bill-a-team-to-date.md) | Bill a team to date, in the middle of a month | AFK | P1 | L | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
 - **#146** builds on **#125** (record why setups and top-ups failed).
 - **#150** (Prepaid copy) ships before or with **#148** (how you pay).
 - **Metered services (D8):** #187 (per-day usage store) first, then #186 (bill AI from Grove; export Grove's Revenue report before its 90-day purge), #188, #189. Then the push from ADR 0026: #204 (Central reply and checks) first, then #205 (Cargo) and #206 (Grove), which can run in parallel. Metered billing is finished before the other pending issues. Design: [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md).
-- **Sync and settle (7 Dec 2026), P1:** #233 (customer sync without billable activity) and #234 (Settle Now on an invoice) come before the add-on allowances work. #234 takes over the "charge again" part of #167.
+- **Sync and settle (7 Dec 2026), P1:** #233 (customer sync without billable activity) and #234 (Settle Now on an invoice) come before the add-on allowances work. #234 takes over the "charge again" part of #167. #235 (Bill to Date in the middle of a month) follows #234 and needs a short ADR.
 - **Checkpoint 3:** #175 (pause keeps charging) is P1 and needs no decision. #176 (stopped servers bill disk only) follows #175. #179 (record refusals) is needed to measure #147.
 
 ## Leak audit (LA)

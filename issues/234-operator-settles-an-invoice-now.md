@@ -33,6 +33,6 @@ An operator cannot settle a single invoice when it is needed. Collection charges
 - [ ] Only an operator sees and can call the action. A call for an invoice of another team through the console API is refused.
 - [ ] Tests stub `get_adapter`.
 
-## Open
+## Not in scope
 
-- Whether Settle Now should also bill a Draft invoice for the current period at once, for a team that is leaving in the middle of the month.
+An invoice for the current month up to today, for a team that leaves in the middle of a month, is #235. It uses this action to collect.
