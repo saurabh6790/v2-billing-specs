@@ -1,5 +1,7 @@
 # 233 — Send a team's customer, address and contact to ERPNext without waiting for a subscription or invoice
 
+**Status:** Done in frappe/central#1055 (merged 2026-12-07).
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** S · **Labels:** `type:feature` `priority:p1` `area:accounting-sync`
 **Area:** `central/billing/ingester/customer.py` (`is_sync_allowed`, `has_billable_activity`), `central/billing/ingester/push.py` (`_require_sync_allowed`), `central/billing/doctype/billing_profile/billing_profile.js`, `central/public/js/accounting_sync.js`
 

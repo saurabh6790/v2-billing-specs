@@ -1,5 +1,7 @@
 # 234 — An operator settles one invoice now, with a payment method the team has
 
+**Status:** Done in frappe/central#1056 (merged 2026-12-07).
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** M · **Labels:** `type:operations` `priority:p1` `area:operator-desk`
 **Area:** `central/billing/doctype/invoice/invoice.js`, `central/billing/api/admin/`, `central/billing/payments/charges.py` (`pay_invoice`), `central/billing/payments/collection.py`
 
