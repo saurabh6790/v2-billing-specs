@@ -1,5 +1,7 @@
 # 197 — A server's plan cannot include an IPv4 address; every address is billed on its own
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: b6579c0b, 582fdd48, 26d7e6eb; IPv4 billed per day as usage segments (no plan bundle, per the 26 Nov decision).
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** M · **Labels:** `type:feature` `priority:p2` `area:metering`
 **Area:** central/billing/catalog/public_ips.py, central/billing/revenue/bundles.py, the Usage Day ledger
 **Source:** user request, 23 Nov 2026, during #188.

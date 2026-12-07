@@ -1,5 +1,7 @@
 # 152 — Invoice list shows "No invoices yet" when loading fails
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 391ff578; invoice list shows a load error with Retry.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** XS · **Labels:** `type:bug` `priority:p2` `area:invoices`
 **Area:** `dashboard/src/pages/billing/BillingInvoicesPage.vue`, `dashboard/src/components/billing/`, `central/billing/api/dashboard/invoices.py`
 **Source:** [CB-06](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

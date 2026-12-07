@@ -1,5 +1,7 @@
 # 183 — Revenue reports count waived internal invoices as revenue; the economics reports do not
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 8a999df8, 9cdab685; `report/_revenue.py` NOT_REVENUE_STATUSES shared by all revenue reports.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** S · **Labels:** `type:bug` `priority:p1` `area:operator-desk`
 **Area:** `central/billing/report/_revenue.py`, `mrr_and_ytd_revenue`, `cluster_wise_revenue`, `services_revenue`, `atlas_based_revenue`, `central/billing/report/_economics.py`
 **Source:** [CB-44](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

@@ -1,5 +1,7 @@
 # 107 — Stripe India card e-mandate: register it, debit it, notify before every debit
 
+**Status:** Obsolete. Checked against central develop 8e38cc1d on 2026-12-07: Replaced by ADR 0029: new INR cards register Razorpay mandates.
+
 **Type:** AFK · **Milestone:** SP · **ADR:** [0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md) §1, §2 · **Spec:** [payments.md](../payments.md), [payments-inr.md](../payments-inr.md)
 
 ## What to build

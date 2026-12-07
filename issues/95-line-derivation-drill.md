@@ -1,5 +1,7 @@
 # 95 — Line derivation drill: why each line is that amount
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: f817a880; derivation blocks in `projection/estimate.py`.
+
 **Type:** AFK · **Milestone:** SIM · **ADR:** [0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)
 
 ## What to build

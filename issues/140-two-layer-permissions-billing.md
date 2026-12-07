@@ -1,5 +1,7 @@
 # 140 — Add query conditions and has_permission to team-scoped billing DocTypes
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: fcf94a83; 24 team-scoped billing DocTypes in both layers, operator only.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/hooks.py`, `central/permissions.py`, `central/billing/api/dashboard/`
 
 ## Problem

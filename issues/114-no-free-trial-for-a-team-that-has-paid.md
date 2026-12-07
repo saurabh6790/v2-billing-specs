@@ -1,5 +1,7 @@
 # 114 — No free trial for a team that has paid before
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 67b6b39b; `signups/eligibility.py` `has_paid_before`. The signup page reason (item 3) is not built.
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/signups/trial.py`, `central/resource_actions.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

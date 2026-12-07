@@ -1,5 +1,7 @@
 # 170 — Remove controls that never work: "Email invoice" and the "Auto-recharge" switch
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: a3aab95c; email invoice and auto-recharge controls removed (emailing an invoice is #196).
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P3 · **Size:** XS · **Labels:** `type:ux` `priority:p3` `area:invoices` `area:wallet`
 **Area:** `dashboard/src/pages/billing/BillingInvoicesPage.vue`, `dashboard/src/components/billing/`, `central/billing/api/dashboard/invoices.py` `dashboard/src/components/billing/WalletHistoryPanel.vue`, `dashboard/src/components/TopupDialog.vue`, `central/billing/api/dashboard/invoices.py`
 **Source:** [CB-15](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

@@ -1,5 +1,7 @@
 # 144 — Rate-limit payment endpoints and escape CSV exports
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `@rate_limit` on payment endpoints; `_safe_cell` in report exports.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/api/dashboard/invoices.py`, `central/billing/api/dashboard/methods.py`, `central/billing/api/dashboard/reports.py`, `central/billing/api/billing_api.py`
 
 ## Problem

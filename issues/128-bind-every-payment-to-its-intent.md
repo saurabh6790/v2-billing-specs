@@ -1,5 +1,7 @@
 # 128 — Settle or credit a payment only when it matches the intent we stored
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `gateways/base.py` VerifiedPayment; `payments/charges.py` settle_checkout_attempt binds order and amount; report patch 4a2f2695.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/payments/charges.py`, `central/billing/payments/reconciliation.py`, `central/billing/api/dashboard/invoices.py` (`confirm_topup`), `central/billing/api/billing_api.py` (`get_checkout_status`), `central/billing/gateways/`
 
 ## Problem

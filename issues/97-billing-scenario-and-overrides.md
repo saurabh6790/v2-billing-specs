@@ -1,5 +1,7 @@
 # 97 — Scenario as a first-class input: the Billing Scenario DocType and config overrides
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 1b0bd0d1; Billing Scenario DocType and overrides.
+
 **Type:** AFK · **Milestone:** SIM · **ADR:** [0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)
 
 ## What to build

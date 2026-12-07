@@ -1,5 +1,7 @@
 # 139 — Keep the payment records that refunds and disputes need
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `payments/charges.py` prunes only Failed attempts; 180-day floor in `settings.py`.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/payments/charges.py` (`cleanup_payment_logs`), `central/billing/settings.py`
 
 ## Problem

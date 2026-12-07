@@ -1,5 +1,7 @@
 # 106 — Silent-debit capability moves to (gateway, currency); `collection_mode` drops its gateway names
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `gateways/capabilities.py` reads Payment Gateway Currency; four collection modes.
+
 **Type:** AFK · **Milestone:** SP · **ADR:** [0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md) §6, §7 · **Spec:** [payments.md](../payments.md), [payments-inr.md](../payments-inr.md)
 
 ## What to build

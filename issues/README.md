@@ -6,6 +6,8 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 
 **Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **AA** = Add-on allowances (bundles, add-on plans and metered usage with a hard stop; [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md)) · **PVC** = Private clusters (customer-owned bare metal; [private-clusters.md](../private-clusters.md)) · **post** = post-launch.
 
+**Status marks:** ✅ done, ⛔ obsolete, ~~struck~~ dropped. Checked against central develop on 7 Dec 2026; each issue file has a Status line with the evidence.
+
 | # | Slice | Type | Blocked by | Milestone |
 |---|-------|------|-----------|-----------|
 | [01](01-app-scaffold-plan-catalog.md) | App scaffold + Plan catalog (no Agent Plan Cache — [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md)) | AFK | — | P1 |
@@ -98,34 +100,34 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [88](88-verb-first-catalog-desk-workspace.md) | ADR 0012: verb-first catalog administration Desk workspace | AFK | — | **CC** |
 | [89](89-storage-unit-label-from-disk-unit.md) | Storage unit label: drive "GB" from `Disk.unit` in the console picker | AFK | — | **CC** |
 | [90](90-reconcile-specs-to-float-money.md) | Docs sweep: reconcile specs/issues to float money (ADR 0003 deprecated) | AFK | — | **CC** |
-| [91](91-split-decision-from-effect-rating-dunning.md) | Split decision from effect in the rating and dunning paths (`rate_team_period`, `dunning_schedule`) — no behaviour change | AFK | — | **SIM** |
+| [91](91-split-decision-from-effect-rating-dunning.md) | ✅ Split decision from effect in the rating and dunning paths (`rate_team_period`, `dunning_schedule`) — no behaviour change | AFK | — | **SIM** |
 | [92](92-project-one-team-next-month.md) | Project one team's next month — engine + read-only transaction + line `basis` + Simulator Desk page | AFK | 91 | **SIM** |
 | [93](93-derived-payment-outcomes.md) | Derived payment outcomes — the engine asserts *why* collection will fail | AFK | 92 | **SIM** |
 | [94](94-multi-month-roll-forward.md) | Multi-month roll-forward + the state seam (wallet, standing, tier, suspension halts accrual) | AFK | 92 | **SIM** |
-| [95](95-line-derivation-drill.md) | Line derivation drill — which segments, daily vs hourly churn, allowance vs overage | AFK | 92 | **SIM** |
+| [95](95-line-derivation-drill.md) | ✅ Line derivation drill — which segments, daily vs hourly churn, allowance vs overage | AFK | 92 | **SIM** |
 | [104](104-collection-outlook-sweep.md) | Collection outlook — unbounded cheap sweep over existing unpaid invoices (who suspends, when) | AFK | 91 | **SIM** |
 | [105](105-team-payment-behaviour.md) | Payment behaviour — retrospective: how reliably a team has actually paid (context for every projection) | AFK | — | **SIM** |
 | [96](96-cohort-billing-projection-report.md) | Cohort **revenue** projection — bounded by construction, materialised summary + on-demand detail, stratified sampling | AFK | 92, 93 | **SIM** |
-| [97](97-billing-scenario-and-overrides.md) | Scenario as input — `Billing Scenario` DocType + Billing Settings overrides | AFK | 92 | **SIM** |
+| [97](97-billing-scenario-and-overrides.md) | ✅ Scenario as input — `Billing Scenario` DocType + Billing Settings overrides | AFK | 92 | **SIM** |
 | [98](98-price-change-what-if.md) | Price-change what-if — new segments from date *D*; grandfathered vs repriced split | AFK | 97 | **SIM** |
 | [99](99-injected-events.md) | Injected events — hypothetical resize / provision / cancel / top-up / decline | AFK | 94, 97 | **SIM** |
 | [100](100-diff-mode-blast-radius.md) | Diff mode + blast radius (cohort aggregate) | **HITL** | 96, 97 | **SIM** |
-| [101](101-get-forecast-on-projection-engine.md) | Reimplement `get_forecast` on the projection engine — one rating path, not two | AFK | 92 | **SIM** |
+| [101](101-get-forecast-on-projection-engine.md) | ✅ Reimplement `get_forecast` on the projection engine — one rating path, not two | AFK | 92 | **SIM** |
 | [102](102-scenario-library.md) | Scenario library — the canned failure catalogue | AFK | 99 | **SIM** |
 | [103](103-cassette-record-replay-regression.md) | Cassette record/replay — golden-master regression on real shapes | AFK | 92 | **SIM** |
-| [106](106-gateway-currency-capabilities-collection-mode-rename.md) | Silent-debit capability onto `Payment Gateway Currency`; `stripe_auto`/`emandate` → `auto_charge` (+ patch) | AFK | 46, 60 | **SP** |
-| [107](107-stripe-india-card-mandate.md) | Stripe India card e-mandate — register, debit off-session ≤ ₹15k, pre-debit notice; Razorpay mandates grandfathered | AFK | 106 | **SP** |
-| [108](108-instrument-picker-add-method.md) | Add-method instrument picker (UPI · Card · RuPay card · Netbanking); gateway fixed per method | AFK | 107 | **SP** |
-| [109](109-gateway-fallback-routing-config.md) | Terminal-decline fallback to the other rail + routing config in Billing Settings + success rate by gateway × network × currency | AFK | 108 | **SP** |
+| [106](106-gateway-currency-capabilities-collection-mode-rename.md) | ✅ Silent-debit capability onto `Payment Gateway Currency`; `stripe_auto`/`emandate` → `auto_charge` (+ patch) | AFK | 46, 60 | **SP** |
+| [107](107-stripe-india-card-mandate.md) | ⛔ Stripe India card e-mandate — register, debit off-session ≤ ₹15k, pre-debit notice; Razorpay mandates grandfathered | AFK | 106 | **SP** |
+| [108](108-instrument-picker-add-method.md) | ⛔ Add-method instrument picker (UPI · Card · RuPay card · Netbanking); gateway fixed per method | AFK | 107 | **SP** |
+| [109](109-gateway-fallback-routing-config.md) | ✅ Terminal-decline fallback to the other rail + routing config in Billing Settings + success rate by gateway × network × currency | AFK | 108 | **SP** |
 | [110](110-two-payment-surfaces-capability-routing.md) | Split recharge from auto-pay; route each instrument by what Stripe India can actually carry ([ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) | AFK | 108 | **SP** |
-| [111](111-stripe-owns-its-predebit-window.md) | Stripe runs its own pre-debit window (26h `processing`); map its mandate failure codes | AFK | 107 | **SP** |
-| [112](112-trial-servers-sleep-in-production.md) | Trial servers sleep in production (today only staging teams sleep) | AFK | — | **TR** |
-| [113](113-convert-only-the-trials-the-customer-keeps.md) | A card converts only Active trials; an Ended trial converts when the user starts it | AFK | — | **TR** |
-| [114](114-no-free-trial-for-a-team-that-has-paid.md) | No free trial for a team that has paid before (lapsed card, dunning) | AFK | 115 | **TR** |
-| [115](115-decide-trial-once-at-request-time.md) | Store "is free trial" once on the Resource Action; stop re-reading the card | AFK | — | **TR** |
-| [116](116-check-the-spend-limit-at-conversion.md) | Check the spend limit when trials convert | AFK | 113 | **TR** |
+| [111](111-stripe-owns-its-predebit-window.md) | ✅ Stripe runs its own pre-debit window (26h `processing`); map its mandate failure codes | AFK | 107 | **SP** |
+| [112](112-trial-servers-sleep-in-production.md) | ✅ Trial servers sleep in production (today only staging teams sleep) | AFK | — | **TR** |
+| [113](113-convert-only-the-trials-the-customer-keeps.md) | ✅ A card converts only Active trials; an Ended trial converts when the user starts it | AFK | — | **TR** |
+| [114](114-no-free-trial-for-a-team-that-has-paid.md) | ✅ No free trial for a team that has paid before (lapsed card, dunning) | AFK | 115 | **TR** |
+| [115](115-decide-trial-once-at-request-time.md) | ✅ Store "is free trial" once on the Resource Action; stop re-reading the card | AFK | — | **TR** |
+| [116](116-check-the-spend-limit-at-conversion.md) | ✅ Check the spend limit when trials convert | AFK | 113 | **TR** |
 | [117](117-trial-per-product-for-paying-teams.md) | Free trial per product for teams that already pay | **HITL** | 114, 115 | **TR** |
-| [118](118-count-trials-per-owner.md) | Count open trials per owner, not per team | AFK | — | **TR** |
+| [118](118-count-trials-per-owner.md) | ✅ Count open trials per owner, not per team | AFK | — | **TR** |
 | [119](119-convert-trials-for-teams-that-pay-without-a-card.md) | Convert trials for Manual Checkout and prepaid teams | **HITL** | 113 | **TR** |
 | [120](120-card-setup-charge-matches-what-we-say.md) | Card setup charges what the screen says (Stripe $0.50, Razorpay ₹1) | **HITL** | — | **TR** |
 | [121](121-welcome-credit-amount-per-product.md) | ~~Welcome credit amount per product~~ (dropped) | — | — | **TR** |
@@ -135,23 +137,23 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [125](125-record-every-payment-method-and-top-up-failure.md) | Record why adding a payment method or topping up the wallet failed | AFK | — | post |
 | [126](126-first-charge-and-3ds-gaps.md) | Close the gaps that make a first charge or a mandate debit fail | AFK | — | post |
 | [127](127-partner-pays-invoicing-limits-and-dunning.md) | Invoice the partner when it pays, ask the partner above the limit, and handle partner dunning | AFK | central#508 | post |
-| [128](128-bind-every-payment-to-its-intent.md) | Settle or credit a payment only when it matches the intent we stored | AFK | — | **SA** |
+| [128](128-bind-every-payment-to-its-intent.md) | ✅ Settle or credit a payment only when it matches the intent we stored | AFK | — | **SA** |
 | [129](129-verify-cards-and-mandates-at-the-gateway.md) | Activate a card or mandate only from what the gateway says | AFK | — | **SA** |
-| [130](130-razorpay-charges-and-refunds-safe-to-retry.md) | Make Razorpay recurring charges and refunds safe to retry | AFK | — | **SA** |
+| [130](130-razorpay-charges-and-refunds-safe-to-retry.md) | ✅ Make Razorpay recurring charges and refunds safe to retry | AFK | — | **SA** |
 | [131](131-never-lose-a-gateway-webhook.md) | Never lose a gateway webhook, and give late money a home | AFK | 128 | **SA** |
 | [132](132-track-refunds-until-the-gateway-finishes.md) | Track a refund until the gateway finishes it | AFK | — | **SA** |
 | [133](133-finish-the-paypal-integration.md) | Finish the PayPal integration | AFK | — | **SA** |
 | [134](134-receive-disputes-on-every-gateway.md) | Receive and record disputes on every gateway | AFK | — | **SA** |
 | [135](135-page-and-isolate-money-jobs.md) | Page and isolate the daily and hourly money jobs | AFK | — | **SA** |
-| [136](136-lock-the-invoice-before-cancel.md) | Lock the invoice before cancel or an on-session order | AFK | — | **SA** |
+| [136](136-lock-the-invoice-before-cancel.md) | ✅ Lock the invoice before cancel or an on-session order | AFK | — | **SA** |
 | [137](137-read-only-money-records.md) | Make money records read-only and keep their history | AFK | — | **SA** |
 | [138](138-map-every-stripe-outcome.md) | Map every Stripe outcome and pin the API version | AFK | — | **SA** |
-| [139](139-keep-payment-records-refunds-need.md) | Keep the payment records that refunds and disputes need | AFK | — | **SA** |
-| [140](140-two-layer-permissions-billing.md) | Add query conditions and has_permission to team-scoped billing DocTypes | AFK | — | **SA** |
-| [141](141-hosted-checkout-payment-attempt.md) | Record a Payment Attempt for hosted-checkout invoice payments | AFK | 128 | **SA** |
-| [142](142-predebit-before-every-mandate-debit.md) | Send the pre-debit notice before every mandate debit | AFK | — | **SA** |
+| [139](139-keep-payment-records-refunds-need.md) | ✅ Keep the payment records that refunds and disputes need | AFK | — | **SA** |
+| [140](140-two-layer-permissions-billing.md) | ✅ Add query conditions and has_permission to team-scoped billing DocTypes | AFK | — | **SA** |
+| [141](141-hosted-checkout-payment-attempt.md) | ✅ Record a Payment Attempt for hosted-checkout invoice payments | AFK | 128 | **SA** |
+| [142](142-predebit-before-every-mandate-debit.md) | ✅ Send the pre-debit notice before every mandate debit | AFK | — | **SA** |
 | [143](143-no-test-endpoints-and-scoped-pilot-credential.md) | Ship no test endpoints, and scope the pilot credential | **HITL** | — | **SA** |
-| [144](144-rate-limits-and-safe-exports.md) | Rate-limit payment endpoints and escape CSV exports | AFK | — | **SA** |
+| [144](144-rate-limits-and-safe-exports.md) | ✅ Rate-limit payment endpoints and escape CSV exports | AFK | — | **SA** |
 | [145](145-operator-alerts-to-raven.md) | Send billing operator alerts to a Raven channel, with email as a setting | AFK | — | **SA** |
 | [214](214-addon-include-policy-and-flag.md) | Policy per include, behind the add-on allowances flag | AFK | — | **AA** |
 | [215](215-desk-price-sheet-and-plan-sheet-report.md) | Desk price sheet on the Plan form, and a Plan Sheet report | AFK | 214 | **AA** |
@@ -347,15 +349,15 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [146](146-unfinished-payment-method-setups.md) | Payment-method setups and top-ups that fail or are abandoned leave no end state and nothing the customer can see | AFK | P1 | M | CB-21 |
 | [147](147-spending-limit-one-figure.md) | The spending limit is compared with three figures on screen, and none is the one the server-create gate uses | AFK | P1 | M | CB-25 |
 | [148](148-show-and-change-how-you-pay.md) | Customers cannot see or change how they pay, and making a card primary silently changes it | AFK | P1 | M | CB-03 |
-| [149](149-team-billing-view-for-support.md) | Support has no single view of a team's billing | AFK | P1 | M | CB-18 |
+| [149](149-team-billing-view-for-support.md) | ✅ Support has no single view of a team's billing | AFK | P1 | M | CB-18 |
 | [150](150-prepaid-meaning-screen-vs-engine.md) | Prepaid copy assumes credits only, and adding or promoting a method silently turns Prepaid into Auto Charge | AFK | P2 | S | CB-04 |
-| [151](151-overview-setup-banner-flash.md) | Overview shows "Add your billing details" on every load, even for teams with complete details | AFK | P2 | XS | CB-27 |
-| [152](152-invoice-list-error-state.md) | Invoice list shows "No invoices yet" when loading fails | AFK | P2 | XS | CB-06 |
+| [151](151-overview-setup-banner-flash.md) | ✅ Overview shows "Add your billing details" on every load, even for teams with complete details | AFK | P2 | XS | CB-27 |
+| [152](152-invoice-list-error-state.md) | ✅ Invoice list shows "No invoices yet" when loading fails | AFK | P2 | XS | CB-06 |
 | [153](153-banner-pay-now-deep-link.md) | Overview "Pay now" opens the invoice list instead of the owed invoice | AFK | P2 | XS | CB-08 |
-| [154](154-onboarding-country-autosave.md) | Onboarding saves a billing country from the browser time zone without the user choosing it | AFK | P2 | XS | CB-12 |
-| [155](155-card-check-charge-disclosure.md) | Onboarding says "No charge today" but adding a card makes a small refunded charge | AFK | P2 | XS | CB-11 |
+| [154](154-onboarding-country-autosave.md) | ✅ Onboarding saves a billing country from the browser time zone without the user choosing it | AFK | P2 | XS | CB-12 |
+| [155](155-card-check-charge-disclosure.md) | ✅ Onboarding says "No charge today" but adding a card makes a small refunded charge | AFK | P2 | XS | CB-11 |
 | [156](156-budget-alerts-never-sent.md) | Budget alerts are saved but never sent | AFK | P2 | S | CB-23 |
-| [157](157-facts-card-label-truncation.md) | Overview facts card labels shrink to single letters when a side panel is open | AFK | P2 | XS | CB-28 |
+| [157](157-facts-card-label-truncation.md) | ✅ Overview facts card labels shrink to single letters when a side panel is open | AFK | P2 | XS | CB-28 |
 | [158](158-invoice-filter-and-statement.md) | Invoice filter cannot show Cancelled or Waived invoices; Statement tab repeats the list and misstates tax invoices | AFK | P2 | S | CB-16 |
 | [159](159-receipt-totals-add-up.md) | Invoice receipt shows deductions above a Total that ignores them, hides TDS, and the Pay amount differs from Total | AFK | P2 | S | CB-01 |
 | [160](160-wallet-history-readable.md) | Wallet history shows raw timestamps, internal notes, no expiry per grant, and only the latest 50 entries | AFK | P2 | S | CB-29 |
@@ -368,12 +370,12 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [167](167-operator-invoice-actions.md) | Operators cannot charge again, send a payment link or release a hold from an invoice; Cancel shows no effects | AFK | P2 | M | CB-19 |
 | [168](168-last-payment-method-removal.md) | The last payment method can be removed while an invoice is owed, with a warning that does not say so | AFK | P2 | S | CB-02 |
 | [169](169-payment-invoice-accessibility.md) | Accessibility gaps in payment-method and invoice screens | AFK | P2 | S | CB-17 |
-| [170](170-remove-disabled-email-invoice.md) | Remove controls that never work: "Email invoice" and the "Auto-recharge" switch | AFK | P3 | XS | CB-15 |
+| [170](170-remove-disabled-email-invoice.md) | ✅ Remove controls that never work: "Email invoice" and the "Auto-recharge" switch | AFK | P3 | XS | CB-15 |
 | [171](171-primary-method-controls.md) | "Primary payment method" is disabled without a reason while "Move up" does the same thing | AFK | P3 | XS | CB-05 |
 | [172](172-mandate-label-duplicate.md) | "UPI Autopay" is shown twice on a mandate row with no UPI ID | AFK | P3 | XS | CB-24 |
 | [173](173-billing-details-form-polish.md) | Billing details form: country editable after currency lock, vague lock text, address field order | AFK | P3 | XS | CB-13 |
 | [174](174-customer-copy-glossary.md) | Customer copy in payment and invoice screens uses internal words | AFK | P3 | S | CB-14 |
-| [175](175-pause-billing-keeps-charging.md) | "Pause billing" stops the server but not the charges, and a paused server that is later terminated bills on | AFK | P1 | M | CB-34 |
+| [175](175-pause-billing-keeps-charging.md) | ✅ "Pause billing" stops the server but not the charges, and a paused server that is later terminated bills on | AFK | P1 | M | CB-34 |
 | [176](176-stop-versus-pause-billing.md) | A stopped server should bill for its disk only; today it bills in full and nothing tells the customer | AFK | P2 | M | CB-35 |
 | [178](178-purchase-payment-gate-mismatch.md) | The New server page says no payment method is needed when the team has any credit, then the server refuses the create | AFK | P2 | S | CB-39 |
 | [177](177-purchase-price-basis.md) | The server price at purchase does not say it is before tax, leaves out the IPv4 charge, and says servers are billed to the payment method | AFK | P2 | S | CB-38 |
@@ -381,22 +383,22 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [181](181-desk-billing-home-for-support.md) | The Desk billing home counts internal teams as customers and has nothing for support work | AFK | P2 | S | CB-41 |
 | [182](182-operator-alerts-desk-queue.md) | Open operator alerts are visible only in Raven or email, with no list in Desk | AFK | P2 | S | CB-42 |
 | [180](180-project-limit-gaps.md) | A project's spending limit is checked only when a server is tagged, and its errors show internal ids | AFK | P3 | S | CB-36 |
-| [183](183-revenue-reports-count-waived.md) | Revenue reports count waived internal invoices as revenue; the economics reports do not | AFK | P1 | S | CB-44 |
+| [183](183-revenue-reports-count-waived.md) | ✅ Revenue reports count waived internal invoices as revenue; the economics reports do not | AFK | P1 | S | CB-44 |
 | [184](184-invoice-list-phone-width.md) | At phone width the invoice list hides Status and Amount off to the right, and the invoice panel keeps focus behind it | AFK | P2 | S | CB-43 |
 | [185](185-credit-expiry-notice.md) | Promotional credit expires with no notice to the team | AFK | P2 | S | CB-45 |
 | [187](187-usage-day-ledger.md) | Store metered usage per day (Usage Day), and build the monthly figure from the days | AFK | P1 | M | CB-48 |
 | [186](186-bill-ai-usage-from-grove.md) | AI usage is never billed: Central thinks Grove is prepaid, Grove expects Central to bill in arrears | AFK | P1 | M | CB-46 |
-| [188](188-storage-price-and-unit.md) | Object storage is metered but priced at zero, and its GiB figure is labelled GB | HITL | P2 | S | CB-47 |
+| [188](188-storage-price-and-unit.md) | ✅ Object storage is metered but priced at zero, and its GiB figure is labelled GB | HITL | P2 | S | CB-47 |
 | [189](189-bundled-transfer-unmetered.md) | Every server promises 1 TB of transfer a month, and nothing measures transfer | HITL | P3 | S | CB-49 |
 | [190](190-enach-for-large-inr-bills.md) | INR bills above ₹15,000 cannot be auto-debited; add eNACH bank mandates through Razorpay | HITL | P1 | L | — |
-| [191](191-prepaid-top-up-reminders.md) | A large Prepaid INR bill reaches Action Required with no warning | AFK | P1 | M | — |
+| [191](191-prepaid-top-up-reminders.md) | ✅ A large Prepaid INR bill reaches Action Required with no warning | AFK | P1 | M | — |
 | [192](192-purchased-credit-without-gst.md) | A paid INR top-up was booked with no GST and no ERPNext advance | HITL | P2 | S | — |
-| [193](193-gst-everywhere.md) | GST is not applied, labelled or filed consistently across billing | AFK | P1 | L | — |
+| [193](193-gst-everywhere.md) | ✅ GST is not applied, labelled or filed consistently across billing | AFK | P1 | L | — |
 | [194](194-forecast-spend-cap-promo-gst.md) | The forecast's credits-only spend cap counts promotional credit at face value | AFK | P3 | S | — |
 | [195](195-top-up-records-its-gst-state.md) | A paid top-up does not record the GST state it was paid in | AFK | P3 | S | — |
 | [196](196-email-an-invoice.md) | A customer cannot email or forward an invoice | HITL | P3 | M | — |
-| [197](197-extra-ipv4-billed-per-day.md) | A server's plan cannot include an IPv4 address; every address is billed on its own | AFK | P2 | M | — |
-| [204](204-central-ready-for-pushed-usage.md) | Central cannot tell a service which usage line it refused, and nothing notices when a service stops reporting | HITL | P2 | M | — |
+| [197](197-extra-ipv4-billed-per-day.md) | ✅ A server's plan cannot include an IPv4 address; every address is billed on its own | AFK | P2 | M | — |
+| [204](204-central-ready-for-pushed-usage.md) | ✅ Central cannot tell a service which usage line it refused, and nothing notices when a service stops reporting | HITL | P2 | M | — |
 | [205](205-cargo-pushes-bucket-usage.md) | Cargo keeps no usage history and sends Central nothing; a missed hourly read loses the day | HITL | P2 | M | — |
 | [206](206-grove-pushes-ai-usage.md) | Grove sends Central no AI usage; Central pulls it, and a missed pull waits for the next one | HITL | P2 | M | — |
 | [207](207-usage-month-ledger.md) | Usage is kept per day, one row each, and a day is overwritten without a trace | AFK | P1 | L | — |
@@ -404,8 +406,8 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [209](209-report-lines-carry-evidence.md) | A metered line carries only its value, so a dispute cannot be answered once the raw samples are gone | AFK | P1 | M | — |
 | [210](210-usage-statement-and-share-link.md) | A customer cannot see or share how a metered charge was worked out | AFK | P2 | M | — |
 | [211](211-dispute-pack.md) | Operators cannot assemble the evidence behind a disputed metered charge | AFK | P2 | S | — |
-| [233](233-sync-customer-without-billable-activity.md) | Send a team's customer, address and contact to ERPNext without waiting for a subscription or invoice | AFK | P1 | S | — |
-| [234](234-operator-settles-an-invoice-now.md) | An operator settles one invoice now, with a payment method the team has | AFK | P1 | M | — |
+| [233](233-sync-customer-without-billable-activity.md) | ✅ Send a team's customer, address and contact to ERPNext without waiting for a subscription or invoice | AFK | P1 | S | — |
+| [234](234-operator-settles-an-invoice-now.md) | ✅ An operator settles one invoice now, with a payment method the team has | AFK | P1 | M | — |
 | [235](235-bill-a-team-to-date.md) | Bill a team to date, in the middle of a month | AFK | P1 | L | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
@@ -423,7 +425,7 @@ From the [central billing leak audit](../billing-leak-audit.md) of 23 Nov 2026: 
 |---|-------|------|----------|------|
 | [198](198-unrecorded-trial-server-runs-free.md) | A free-trial server whose site never reports runs free with no end date | AFK | P1 | S |
 | [199](199-nonpayment-suspension-leaves-services-on.md) | Suspension for an unpaid invoice stops servers but leaves AI keys and storage buckets working | AFK | P1 | S |
-| [200](200-unpriced-ipv4-never-retried.md) | A public IPv4 that has no price when Atlas reports it is never billed | AFK | P2 | S |
+| [200](200-unpriced-ipv4-never-retried.md) | ✅ A public IPv4 that has no price when Atlas reports it is never billed | AFK | P2 | S |
 | [201](201-validate-commitment.md) | A Commitment has no validation: no start date gives a discount with no end | AFK | P2 | S |
 | [202](202-trial-plan-deactivation-changes-billing.md) | Deactivating a trial plan changes how converted trials on it are billed | AFK | P3 | S |
 | [203](203-server-team-edit-splits-billing.md) | Editing a server's team in Desk leaves the old team billed | AFK | P3 | S |

@@ -1,5 +1,7 @@
 # 91 — Split decision from effect in the rating and dunning paths
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: cd574e22, 60fd410c.
+
 **Type:** AFK · **Milestone:** SIM · **ADR:** [0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)
 
 ## What to build

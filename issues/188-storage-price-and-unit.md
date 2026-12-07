@@ -1,5 +1,7 @@
 # 188 — Object storage is metered but priced at zero, and its GiB figure is labelled GB
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 67724ded, 91bc1d1f; object storage rates and GB unit.
+
 **Type:** HITL · **Milestone:** TD · **Priority:** P2 · **Size:** S · **Labels:** `type:bug` `priority:p2` `area:metering`
 **Area:** central/billing/revenue/storage_usage.py, Catalog Rate (Storage), Object Storage Plan
 **Source:** [CB-47](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

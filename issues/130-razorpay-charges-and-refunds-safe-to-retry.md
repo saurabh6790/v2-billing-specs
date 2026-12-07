@@ -1,5 +1,7 @@
 # 130 — Make Razorpay recurring charges and refunds safe to retry
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `gateways/razorpay_adapter.py` prepare_charge and X-Refund-Idempotency; order id committed before the charge.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/gateways/razorpay_adapter.py`, `central/billing/payments/reconciliation.py`, `central/billing/doctype/payment_attempt/payment_attempt.py`
 
 ## Problem

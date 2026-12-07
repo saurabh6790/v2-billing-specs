@@ -1,5 +1,7 @@
 # 200 — A public IPv4 that has no price when Atlas reports it is never billed
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `revenue/public_ipv4.py` find_unbilled_addresses holds the draft; readiness check M3.
+
 **Type:** AFK · **Milestone:** LA · **Priority:** P2 · **Size:** S · **Labels:** `type:bug` `priority:p2` `area:metering`
 **Area:** central/billing/catalog/public_ips.py, central/infrastructure/doctype/virtual_machine/virtual_machine.py, central/billing/platform/readiness.py
 **Source:** [billing leak audit](../billing-leak-audit.md), 23 Nov 2026 (code at central `b581679c`). Same class as the press finding "plans priced in one currency only are not billed".

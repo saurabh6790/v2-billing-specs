@@ -1,5 +1,7 @@
 # 136 — Lock the invoice before cancel or an on-session order
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: c343ae60; invoice locked before cancel and on-session order.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/revenue/invoicing/lifecycle.py` (`cancel_invoice`), `central/billing/payments/charges.py` (`create_invoice_payment_order`)
 
 ## Problem

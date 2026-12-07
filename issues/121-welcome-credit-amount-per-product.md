@@ -1,5 +1,7 @@
 # 121 — Welcome credit amount per product
 
+**Status:** Obsolete. Checked against central develop 8e38cc1d on 2026-12-07: Dropped by decision; Product has no welcome credit field.
+
 **Type:** Dropped · **Milestone:** TR · **Area:** `central/signups/doctype/product/`, `central/billing/payments/provisioning.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

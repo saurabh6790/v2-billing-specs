@@ -1,5 +1,7 @@
 # 193 — GST is not applied, labelled or filed consistently across billing
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: b4b4e139, d65d6c04, 5faad793, b4f387c4, 8fe92f7a.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** L · **Labels:** `type:bug` `priority:p1` `area:tax`
 **Area:** central/billing/revenue/tax.py, central/billing/ingester/gst.py, central/billing/payments/mandates.py, central/billing/payments/payments.py, central/billing/payments/settlement.py, central/billing/doctype/billing_profile/, dashboard/src/components/billing/, central/fixtures/notification_event_type.json
 **Source:** GST audit, 13 Nov 2026, requested during the #191 review.

@@ -1,5 +1,7 @@
 # 142 — Send the pre-debit notice before every mandate debit
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `payments/collection.py` every off-session debit waits on `emandate.await_predebit`.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/payments/collection.py`, `central/billing/revenue/invoicing/lifecycle.py`, `central/billing/gateways/capabilities.py`
 
 ## Problem

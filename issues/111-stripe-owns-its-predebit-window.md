@@ -1,5 +1,7 @@
 # 111 — Let Stripe run its own pre-debit window, and read its mandate failures
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `gateways/capabilities.py` SELF_NOTIFYING_GATEWAYS; applies to legacy Stripe INR methods only.
+
 **Type:** AFK · **Milestone:** SP · **ADR:** [0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md) §6, §7 · **Spec:** [payments-inr.md](../payments-inr.md)
 
 ## What to build

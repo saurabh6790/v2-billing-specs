@@ -1,5 +1,7 @@
 # 109 — Fallback on a terminal decline; routing lives in settings, with the success rate to judge it
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `payments/decline.py` enable_gateway_fallback; `get_fallback_offer`; Gateway Payment Success Ratio report.
+
 **Type:** AFK · **Milestone:** SP · **ADR:** [0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md) §5, §8 · **Spec:** [payments.md](../payments.md) (Settlement fallback)
 
 ## What to build

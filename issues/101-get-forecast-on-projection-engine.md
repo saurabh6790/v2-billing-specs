@@ -1,5 +1,7 @@
 # 101 — Reimplement `get_forecast` on the projection engine
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 7f64ebb9; `get_forecast` runs on the projection engine.
+
 **Type:** AFK · **Milestone:** SIM · **ADR:** [0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)
 
 ## What to build

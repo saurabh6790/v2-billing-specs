@@ -1,5 +1,7 @@
 # 175 — "Pause billing" stops the server but not the charges, and a paused server that is later terminated bills on
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 21ec77ba (PR #690), fdcf02a7; paused servers bill disk only.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** M · **Labels:** `type:bug` `priority:p1` `area:subscriptions`
 **Area:** `central/billing/catalog/subscriptions.py`, `central/billing/revenue/invoicing/lines.py`, `central/infrastructure/doctype/virtual_machine/virtual_machine.py`, `central/billing/platform/readiness.py`, `dashboard/src/components/billing/PayingForCard.vue`
 **Source:** [CB-34](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

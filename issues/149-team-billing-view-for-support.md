@@ -1,5 +1,7 @@
 # 149 — Support has no single view of a team's billing
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: d7447d76, 8dad1062; Billing Lookup report and Team links, Billing Summary button.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** M · **Labels:** `type:operations` `priority:p1` `area:operator-desk`
 **Area:** `central/billing/doctype/`, `central/identity/doctype/team/`, `central/workspace_sidebar/billing.json`
 **Source:** [CB-18](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

@@ -1,5 +1,7 @@
 # 118 — Count trials per owner, not per team
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: a998c763; `signups/eligibility.py`, count across the owner's teams (setting keeps its name).
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/resource_actions.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

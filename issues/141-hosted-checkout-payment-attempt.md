@@ -1,5 +1,7 @@
 # 141 — Record a Payment Attempt for hosted-checkout invoice payments
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `api/billing_api.py` claims an Initiated attempt for hosted checkout and settles through the bind.
+
 **Type:** AFK · **Milestone:** SA · **Area:** `central/billing/api/billing_api.py` (`create_invoice_checkout`), `central/billing/payments/charges.py`
 
 ## Problem

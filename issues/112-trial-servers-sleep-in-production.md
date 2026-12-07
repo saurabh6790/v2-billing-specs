@@ -1,5 +1,7 @@
 # 112 — Make trial servers sleep in production
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 26320171; `integrations/resource_actions.py` `idle_shutdown_seconds`.
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/integrations/resource_actions.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

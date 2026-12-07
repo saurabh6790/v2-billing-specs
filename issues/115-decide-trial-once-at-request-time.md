@@ -1,5 +1,7 @@
 # 115 — Decide "is this a free trial" once, when the request is made
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: cb30ab35; Resource Action `is_free_trial`, patch `set_free_trial_on_creations`.
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/signups/trial.py`, `central/infrastructure/doctype/resource_action/` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

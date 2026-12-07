@@ -1,5 +1,7 @@
 # 157 — Overview facts card labels shrink to single letters when a side panel is open
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 7826cf16.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** XS · **Labels:** `type:ux` `priority:p2` `area:limits` `area:wallet`
 **Area:** `dashboard/src/components/billing/` (Overview cards), `central/billing/catalog/subscriptions.py` `dashboard/src/components/billing/WalletHistoryPanel.vue`, `dashboard/src/components/TopupDialog.vue`, `central/billing/api/dashboard/invoices.py`
 **Source:** [CB-28](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

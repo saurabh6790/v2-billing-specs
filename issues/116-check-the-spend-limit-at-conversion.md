@@ -1,5 +1,7 @@
 # 116 — Check the spend limit when trials convert
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 5be9679d; `signups/trial.py` `convert_within_limit`.
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/signups/trial.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem

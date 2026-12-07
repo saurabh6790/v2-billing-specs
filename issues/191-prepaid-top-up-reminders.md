@@ -1,5 +1,7 @@
 # 191 — A large Prepaid INR bill reaches Action Required with no warning
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 4ec06b8e; top-up reminders 5 and 2 days before the payment date.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P1 · **Size:** M · **Labels:** `type:feature` `priority:p1` `area:payments`
 **Area:** central/billing/payments/payment_notices.py, central/billing/payments/collection_mode.py, dashboard/src/components/billing/CollectionActionBanner.vue
 **Source:** follow-up to [#150](150-prepaid-meaning-screen-vs-engine.md) and option 3 of the RBI ceiling discussion.

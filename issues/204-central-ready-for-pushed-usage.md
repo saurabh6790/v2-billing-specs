@@ -1,5 +1,7 @@
 # 204 — Central cannot tell a service which usage line it refused, and nothing notices when a service stops reporting
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: `service_reports.py` _refused; 099e13b6 usage checks and silent services alert.
+
 **Type:** HITL · **Milestone:** TD · **Priority:** P2 · **Size:** M · **Labels:** `type:feature` `priority:p2` `area:metering`
 **Area:** central/billing/revenue/service_reports.py, central/services/doctype/service, central/billing/platform/alerts.py, central/billing/revenue/storage_bridge.py, central/billing/revenue/grove_bridge.py
 **Source:** ADR 0026 (17 Nov 2026), [daily-usage-store.md](../central-billing-teardown/13-brainstorming/daily-usage-store.md) "Checks". Code read at central `18e7b124`.

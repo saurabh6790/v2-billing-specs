@@ -1,5 +1,7 @@
 # 155 — Onboarding says "No charge today" but adding a card makes a small refunded charge
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: 082316c9; shared card check text.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** XS · **Labels:** `type:ux` `priority:p2` `area:billing-setup`
 **Area:** `dashboard/src/components/billing/`, `dashboard/src/components/AddMethodDialog.vue`, `central/billing/api/dashboard/`, `central/billing/payments/`
 **Source:** [CB-11](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

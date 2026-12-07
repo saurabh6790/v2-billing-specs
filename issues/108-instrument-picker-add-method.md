@@ -1,5 +1,7 @@
 # 108 — Add-method instrument picker: UPI · Card · RuPay card · Netbanking
 
+**Status:** Obsolete. Checked against central develop 8e38cc1d on 2026-12-07: Replaced by #110 and ADR 0029: no RuPay tile.
+
 **Type:** AFK · **Milestone:** SP · **ADR:** [0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md) §3, §4 · **Design:** [inr-collection-action-required.md](../docs/design/inr-collection-action-required.md) §3.0
 
 ## What to build

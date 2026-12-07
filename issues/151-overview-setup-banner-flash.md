@@ -1,5 +1,7 @@
 # 151 — Overview shows "Add your billing details" on every load, even for teams with complete details
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: c3c69c9f.
+
 **Type:** AFK · **Milestone:** TD · **Priority:** P2 · **Size:** XS · **Labels:** `type:bug` `priority:p2` `area:limits`
 **Area:** `dashboard/src/components/billing/` (Overview cards), `central/billing/catalog/subscriptions.py`
 **Source:** [CB-27](../central-billing-teardown/12-problem-discovery/problem-register.md) in the central billing teardown (code at central `a95b491e`; production counts from the backup of 3 Nov 2026).

@@ -1,5 +1,7 @@
 # 113 — A card converts only the trials the customer is still using
 
+**Status:** Done. Checked against central develop 8e38cc1d on 2026-12-07: b7bc102c; built as the Keep this site flow (`signups/trial.py` `is_waiting_for_payment`).
+
 **Type:** AFK · **Milestone:** TR · **Area:** `central/signups/trial.py`, `central/signups/credit.py` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem
