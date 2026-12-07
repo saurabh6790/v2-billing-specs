@@ -4,7 +4,7 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 
 **Targets:** Demo 30 Jun 2026 · Feature-complete 31 Jul 2026.
 
-**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **AA** = Add-on allowances (bundles, add-on plans and metered usage with a hard stop; [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md)) · **post** = post-launch.
+**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **AA** = Add-on allowances (bundles, add-on plans and metered usage with a hard stop; [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md)) · **PVC** = Private clusters (customer-owned bare metal; [private-clusters.md](../private-clusters.md)) · **post** = post-launch.
 
 | # | Slice | Type | Blocked by | Milestone |
 |---|-------|------|-----------|-----------|
@@ -92,6 +92,12 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [82](82-resize-composed-config-changed-event.md) | Resize a composed config — `changed`-event re-lock at current rates + preset↔composed switch | AFK | 80, 81, 54 | **CC** |
 | [83](83-eligibility-rate-card-bounds-headroom.md) | `get_eligible_plans` returns rate card + profile bounds + headroom; provision re-validates server-side | AFK | 79, 81, 07 | **CC** |
 | [84](84-customer-config-slider-ui.md) | Customer slider UI — design-your-own config + resize (console, Frappe-UI) | AFK | 83, 82, 66 | **CC** |
+| [85](85-enforce-plan-includes-required.md) | Enforce `Plan.includes ≥ 1` (a Plan always declares what it bills) | AFK | — | **CC** |
+| [86](86-finish-adr0010-pricelock-read-migration.md) | Finish the ADR 0010 read-path migration: one ledger source for "what's running" | AFK | — | **CC** |
+| [87](87-configurator-authors-component-rate-card.md) | ADR 0011: the Plan Configurator authors the component rate card + all currencies inline | AFK | — | **CC** |
+| [88](88-verb-first-catalog-desk-workspace.md) | ADR 0012: verb-first catalog administration Desk workspace | AFK | — | **CC** |
+| [89](89-storage-unit-label-from-disk-unit.md) | Storage unit label: drive "GB" from `Disk.unit` in the console picker | AFK | — | **CC** |
+| [90](90-reconcile-specs-to-float-money.md) | Docs sweep: reconcile specs/issues to float money (ADR 0003 deprecated) | AFK | — | **CC** |
 | [91](91-split-decision-from-effect-rating-dunning.md) | Split decision from effect in the rating and dunning paths (`rate_team_period`, `dunning_schedule`) — no behaviour change | AFK | — | **SIM** |
 | [92](92-project-one-team-next-month.md) | Project one team's next month — engine + read-only transaction + line `basis` + Simulator Desk page | AFK | 91 | **SIM** |
 | [93](93-derived-payment-outcomes.md) | Derived payment outcomes — the engine asserts *why* collection will fail | AFK | 92 | **SIM** |
@@ -159,6 +165,15 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [223](223-desk-team-addons-tab.md) | Desk: Team › Add-ons tab | AFK | 221 | **AA** |
 | [224](224-object-storage-included-and-extra.md) | Object Storage page: included and extra | AFK | 216 | **AA** |
 | [225](225-cargo-team-quota-and-storage-stop.md) | Cargo team quota, then a storage stop and limit | **HITL** | 218 | **AA** (post) |
+| [212](212-non-indian-teams-stripe-only.md) | A team billed in USD can land on Razorpay when it adds a payment method | AFK | — | **SP** |
+| [213](213-indian-teams-razorpay-default.md) | Razorpay becomes the default gateway for teams in India | AFK | — | **SP** |
+| [226](226-private-cluster-atlas-instance-and-access.md) | A private cluster is an Atlas Instance somebody owns | AFK | — | **PVC** |
+| [227](227-managed-cluster-catalog-and-node-registration.md) | Register a node, bill the node: the Managed Cluster catalog | AFK | — | **PVC** |
+| [228](228-private-cluster-workload-resolves-to-zero.md) | Workload on a private cluster costs nothing, and is still recorded | AFK | — | **PVC** |
+| [229](229-node-lifecycle-from-server-status-changed.md) | Node lifecycle from the event Atlas already sends | AFK | — | **PVC** |
+| [230](230-private-cluster-enforcement-read-only.md) | Delinquency on a private cluster takes the tools, never the machine | AFK | — | **PVC** |
+| [231](231-console-private-cluster-surfaces.md) | Console: pick a private cluster, see what the metal costs | AFK | — | **PVC** |
+| [232](232-node-inventory-reconciliation-atlas-ask.md) | Reconcile declared node inventory against Atlas (needs an Atlas change first) | Blocked | — | **PVC** |
 
 ## Atlas Integration milestone (AT)
 
@@ -373,10 +388,22 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [186](186-bill-ai-usage-from-grove.md) | AI usage is never billed: Central thinks Grove is prepaid, Grove expects Central to bill in arrears | AFK | P1 | M | CB-46 |
 | [188](188-storage-price-and-unit.md) | Object storage is metered but priced at zero, and its GiB figure is labelled GB | HITL | P2 | S | CB-47 |
 | [189](189-bundled-transfer-unmetered.md) | Every server promises 1 TB of transfer a month, and nothing measures transfer | HITL | P3 | S | CB-49 |
+| [190](190-enach-for-large-inr-bills.md) | INR bills above ₹15,000 cannot be auto-debited; add eNACH bank mandates through Razorpay | HITL | P1 | L | — |
+| [191](191-prepaid-top-up-reminders.md) | A large Prepaid INR bill reaches Action Required with no warning | AFK | P1 | M | — |
+| [192](192-purchased-credit-without-gst.md) | A paid INR top-up was booked with no GST and no ERPNext advance | HITL | P2 | S | — |
+| [193](193-gst-everywhere.md) | GST is not applied, labelled or filed consistently across billing | AFK | P1 | L | — |
+| [194](194-forecast-spend-cap-promo-gst.md) | The forecast's credits-only spend cap counts promotional credit at face value | AFK | P3 | S | — |
+| [195](195-top-up-records-its-gst-state.md) | A paid top-up does not record the GST state it was paid in | AFK | P3 | S | — |
+| [196](196-email-an-invoice.md) | A customer cannot email or forward an invoice | HITL | P3 | M | — |
 | [197](197-extra-ipv4-billed-per-day.md) | A server's plan cannot include an IPv4 address; every address is billed on its own | AFK | P2 | M | — |
 | [204](204-central-ready-for-pushed-usage.md) | Central cannot tell a service which usage line it refused, and nothing notices when a service stops reporting | HITL | P2 | M | — |
 | [205](205-cargo-pushes-bucket-usage.md) | Cargo keeps no usage history and sends Central nothing; a missed hourly read loses the day | HITL | P2 | M | — |
 | [206](206-grove-pushes-ai-usage.md) | Grove sends Central no AI usage; Central pulls it, and a missed pull waits for the next one | HITL | P2 | M | — |
+| [207](207-usage-month-ledger.md) | Usage is kept per day, one row each, and a day is overwritten without a trace | AFK | P1 | L | — |
+| [208](208-ipv4-back-to-segments.md) | Public IPv4 writes one row per server per day for a state that rarely changes | AFK | P2 | M | — |
+| [209](209-report-lines-carry-evidence.md) | A metered line carries only its value, so a dispute cannot be answered once the raw samples are gone | AFK | P1 | M | — |
+| [210](210-usage-statement-and-share-link.md) | A customer cannot see or share how a metered charge was worked out | AFK | P2 | M | — |
+| [211](211-dispute-pack.md) | Operators cannot assemble the evidence behind a disputed metered charge | AFK | P2 | S | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
 - **#146** builds on **#125** (record why setups and top-ups failed).

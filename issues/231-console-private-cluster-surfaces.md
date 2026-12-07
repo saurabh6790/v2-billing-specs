@@ -1,4 +1,4 @@
-# 117 — Console: pick a private cluster, see what the metal costs
+# 231 — Console: pick a private cluster, see what the metal costs
 
 **Type:** AFK · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (Surfaces) · **Related:** [dashboard.md](../dashboard.md)
 
@@ -17,7 +17,7 @@ registering nodes, setting the pricing basis — stays in Desk and is not in thi
    cluster customer sees what they actually pay us, so it is the page that has to be right.
 4. **Billing Overview reflects the split.** The cycle estimate is the management fee; the servers
    running on the cluster appear in the breakdown at zero rather than being missing.
-5. **A read-only banner when the cluster is past due** ([#116](116-private-cluster-enforcement-read-only.md)):
+5. **A read-only banner when the cluster is past due** ([#230](230-private-cluster-enforcement-read-only.md)):
    what is switched off, that the VMs are still running, and the action that settles it. Write
    controls are disabled with that reason attached, not hidden.
 
@@ -41,4 +41,4 @@ Any list follows the shared ListView conventions already in use.
 
 ## Blocked by
 
-- [#113](113-managed-cluster-catalog-and-node-registration.md), [#114](114-private-cluster-workload-resolves-to-zero.md) (there must be a fee and a zero rate to render), [#116](116-private-cluster-enforcement-read-only.md) (for the banner).
+- [#227](227-managed-cluster-catalog-and-node-registration.md), [#228](228-private-cluster-workload-resolves-to-zero.md) (there must be a fee and a zero rate to render), [#230](230-private-cluster-enforcement-read-only.md) (for the banner).

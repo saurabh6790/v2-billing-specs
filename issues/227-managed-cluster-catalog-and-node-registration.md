@@ -1,4 +1,4 @@
-# 113 — Register a node, bill the node: the Managed Cluster catalog
+# 227 — Register a node, bill the node: the Managed Cluster catalog
 
 **Type:** AFK · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (Why the node is the subject, The three pricing bases) · **ADR:** [0007](../docs/adr/0007-polymorphic-catalog-category-masters.md), [0010](../docs/adr/0010-price-lock-folded-into-subscription-change.md), [0013](../docs/adr/0013-team-level-metered-services-synthesized-subject.md)
 
@@ -39,7 +39,7 @@ revenue side of private clusters.
    roughly per-core halved on SMT-2 hardware and flat is neither, so a self-serve menu of the three
    is an arbitrage, not a product.
 
-Desk-only, like [#112](112-private-cluster-atlas-instance-and-access.md).
+Desk-only, like [#226](226-private-cluster-atlas-instance-and-access.md).
 
 ## Acceptance criteria
 
@@ -64,8 +64,8 @@ Desk-only, like [#112](112-private-cluster-atlas-instance-and-access.md).
 - **`service_subject`, not a synthetic Asset** — reuses ADR 0013 and keeps the customer's server list
   free of machines that are not VMs.
 - **Inventory is declared, not discovered** — Atlas records `vcpus_total` only and nothing about
-  physical cores; see [#118](118-node-inventory-reconciliation-atlas-ask.md).
+  physical cores; see [#232](232-node-inventory-reconciliation-atlas-ask.md).
 
 ## Blocked by
 
-- [#112](112-private-cluster-atlas-instance-and-access.md) (the cluster must be markable as Private).
+- [#226](226-private-cluster-atlas-instance-and-access.md) (the cluster must be markable as Private).

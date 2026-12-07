@@ -1,11 +1,11 @@
-# 118 — Reconcile declared node inventory against Atlas (needs an Atlas change first)
+# 232 — Reconcile declared node inventory against Atlas (needs an Atlas change first)
 
 **Type:** Blocked · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (What Central knows about the metal) · **Atlas:** change required — **not to be made as part of this issue**
 
 ## Why this is blocked
 
 Private-cluster billing prices a node on its core or thread count
-([#113](113-managed-cluster-catalog-and-node-registration.md)), and those numbers are **declared by
+([#227](227-managed-cluster-catalog-and-node-registration.md)), and those numbers are **declared by
 an operator at registration**. Nothing verifies them.
 
 That is a deliberate, bounded trade — a private cluster is racked, validated and contracted by hand,

@@ -1,4 +1,4 @@
-# 112 — A private cluster is an Atlas Instance somebody owns
+# 226 — A private cluster is an Atlas Instance somebody owns
 
 **Type:** AFK · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (Concepts, Data model)
 
@@ -40,7 +40,7 @@ self-serve path and this issue must not create one.
       again does not duplicate it.
 - [ ] A team holding no grant is refused at the provision gate when it names a private cluster, with
       an error that does not disclose the cluster's existence.
-- [ ] A team holding a grant passes the gate (rates are still ordinary — [#114](114-private-cluster-workload-resolves-to-zero.md) changes that).
+- [ ] A team holding a grant passes the gate (rates are still ordinary — [#228](228-private-cluster-workload-resolves-to-zero.md) changes that).
 - [ ] Suite green.
 
 ## Decisions baked in

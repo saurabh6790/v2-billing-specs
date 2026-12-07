@@ -5,8 +5,8 @@
 > price-lock), [provisioning-and-entitlements.md](provisioning-and-entitlements.md) (the trust-tier
 > cap that stops applying here), [partner-billing.md](partner-billing.md) (where a third-party team
 > on someone else's hardware would land), [tax.md](tax.md) (place of supply on a pure service fee).
-> Issues: [#112](issues/112-private-cluster-atlas-instance-and-access.md) …
-> [#118](issues/118-node-inventory-reconciliation-atlas-ask.md).
+> Issues: [#226](issues/226-private-cluster-atlas-instance-and-access.md) …
+> [#232](issues/232-node-inventory-reconciliation-atlas-ask.md).
 
 ## The problem
 
@@ -246,7 +246,7 @@ Today that lands as:
   validated and contracted by hand, and somebody already knows what is in the box.
 - **Reconciliation is deferred, and written down.** When Atlas eventually reports sockets, cores and
   threads, Central should compare its declared inventory against them and flag drift rather than
-  silently re-price. That is [#118](issues/118-node-inventory-reconciliation-atlas-ask.md), which
+  silently re-price. That is [#232](issues/232-node-inventory-reconciliation-atlas-ask.md), which
   specifies the contract and changes no Atlas code.
 
 The trade is explicit: a typo in a declared core count becomes a wrong invoice with nothing to catch
@@ -351,7 +351,7 @@ not settling. Undecided, and it is the same shape as the unresolved cascade ques
 changes, per-physical-core pricing rests entirely on a declared number. Whether that is acceptable
 for the first paying customer, or whether flat and per-thread should be the only bases we sell until
 Atlas reports the fact, is a commercial call. See
-[#118](issues/118-node-inventory-reconciliation-atlas-ask.md).
+[#232](issues/232-node-inventory-reconciliation-atlas-ask.md).
 
 **3. Over-subscription policy.** A customer may reasonably want to over-commit vCPU on hardware they
 own, and Atlas's placement gate will stop them at the physical ceiling. Whether over-subscription is

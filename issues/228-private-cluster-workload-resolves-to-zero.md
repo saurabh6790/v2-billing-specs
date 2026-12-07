@@ -1,4 +1,4 @@
-# 114 — Workload on a private cluster costs nothing, and is still recorded
+# 228 — Workload on a private cluster costs nothing, and is still recorded
 
 **Type:** AFK · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (Workload resolves to zero; The provision gate stops being about money) · **ADR:** [0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md)
 
@@ -50,7 +50,7 @@ the compute running on it.
 
 ## Blocked by
 
-- [#112](112-private-cluster-atlas-instance-and-access.md) (grants are what `Free` is read from).
+- [#226](226-private-cluster-atlas-instance-and-access.md) (grants are what `Free` is read from).
 
 ## Notes
 

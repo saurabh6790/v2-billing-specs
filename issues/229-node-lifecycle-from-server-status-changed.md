@@ -1,4 +1,4 @@
-# 115 — Node lifecycle from the event Atlas already sends
+# 229 — Node lifecycle from the event Atlas already sends
 
 **Type:** AFK · **Milestone:** PVC · **Spec:** [private-clusters.md](../private-clusters.md) (What Central knows about the metal) · **Atlas:** no change
 
@@ -33,7 +33,7 @@ specifically so "a handler added later has history to replay". This issue is tha
    `server.status_changed` rows for servers now registered as nodes — the history is already sitting
    in `Atlas Event`.
 6. **The payload stays `{name, status}`.** Core, thread and memory counts remain operator-declared
-   ([#113](113-managed-cluster-catalog-and-node-registration.md)); this handler must not expect
+   ([#227](227-managed-cluster-catalog-and-node-registration.md)); this handler must not expect
    capacity fields that Atlas does not send.
 
 ## Acceptance criteria
@@ -59,4 +59,4 @@ specifically so "a handler added later has history to replay". This issue is tha
 
 ## Blocked by
 
-- [#113](113-managed-cluster-catalog-and-node-registration.md) (there must be a node to move).
+- [#227](227-managed-cluster-catalog-and-node-registration.md) (there must be a node to move).
