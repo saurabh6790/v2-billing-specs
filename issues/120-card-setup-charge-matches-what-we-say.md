@@ -1,5 +1,7 @@
 # 120 — Card setup must charge what the screen says it charges
 
+**Status:** Partly done. 7 Dec 2026: the Razorpay ₹1 mandate authorisation was not refunded because Razorpay refused API refunds sent with the `X-Refund-Idempotency` header ("Access is forbidden"); the dashboard refund of the same payment worked. Fix in frappe/central#1061: no header (idempotent by receipt), hourly retry of owed authorisation refunds, operator alert, Refund Authorisation button. Still open: the screen copy that says UPI is "not charged".
+
 **Type:** HITL · **Milestone:** TR · **Area:** `central/billing/gateways/` · **Write-up:** [trials-review.md](../trials-review.md)
 
 ## Problem
