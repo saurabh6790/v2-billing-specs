@@ -4,7 +4,7 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 
 **Targets:** Demo 30 Jun 2026 · Feature-complete 31 Jul 2026.
 
-**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **post** = post-launch.
+**Milestones:** **GW** = Gateway Integrations (front-loaded, Phase 1 foundation) · **P1**–**P4** = roadmap phases · **CM** = Central Merge (fold Billing into the `central` app as a module) · **AT** = Atlas Integration (Central provisions/records/enforces via the Atlas API — agentless, [ADR 0006](../docs/adr/0006-agentless-central-owns-provisioning-and-enforcement.md); specced in [atlas-integration](../atlas-integration/README.md)) · **CO** = Console UI migration (legacy `dashboard/` → `console/`; specced in [console-migration.md](../console-migration.md)) · **PC** = Polymorphic Catalog (product families as masters — VM / AI Tokens / SaaS Storage / Remote Storage; [ADR 0007](../docs/adr/0007-polymorphic-catalog-category-masters.md)) · **CC** = Composable Config (design-your-own compute priced from a per-resource rate card, beside curated presets; [ADR 0009](../docs/adr/0009-composable-resource-pricing-design-your-own-config.md)) · **SIM** = Billing Simulator (the projection engine — billing asked what it *will* do, read-only; [ADR 0020](../docs/adr/0020-the-simulator-is-the-billing-engine-run-forward.md)) · **SP** = Stripe Primary (Stripe takes every instrument a Stripe India account can carry, Razorpay takes the rest; [ADR 0022](../docs/adr/0022-stripe-primary-razorpay-carries-the-rest.md), corrected by [ADR 0023](../docs/adr/0023-stripe-first-by-capability-two-payment-surfaces.md)) · **TR** = Trials (signup trials meet billing; [trials-review.md](../trials-review.md)) · **SA** = Security audit (23 Oct 2026 billing audit; see the milestone section) · **TD** = Teardown (9 Nov 2026 central billing product and UX teardown; see the milestone section) · **LA** = Leak audit (23 Nov 2026 central check against the press billing leak audit; see the milestone section) · **AA** = Add-on allowances (bundles, add-on plans and metered usage with a hard stop; [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md)) · **post** = post-launch.
 
 | # | Slice | Type | Blocked by | Milestone |
 |---|-------|------|-----------|-----------|
@@ -147,6 +147,18 @@ Tracer-bullet vertical slices derived from the [spec](../README.md) and [roadmap
 | [143](143-no-test-endpoints-and-scoped-pilot-credential.md) | Ship no test endpoints, and scope the pilot credential | **HITL** | — | **SA** |
 | [144](144-rate-limits-and-safe-exports.md) | Rate-limit payment endpoints and escape CSV exports | AFK | — | **SA** |
 | [145](145-operator-alerts-to-raven.md) | Send billing operator alerts to a Raven channel, with email as a setting | AFK | — | **SA** |
+| [214](214-addon-include-policy-and-flag.md) | Policy per include, behind the add-on allowances flag | AFK | — | **AA** |
+| [215](215-desk-price-sheet-and-plan-sheet-report.md) | Desk price sheet on the Plan form, and a Plan Sheet report | AFK | 214 | **AA** |
+| [216](216-pool-allowances-per-team-and-resource.md) | Pool allowances per team and resource | AFK | 214 | **AA** |
+| [217](217-rate-per-block-and-never-past-a-stop.md) | Rate extra per block, and never charge past a stop | AFK | 216 | **AA** |
+| [218](218-team-usage-limit.md) | Team usage limit and the hard limit per resource | AFK | 216 | **AA** |
+| [219](219-console-addons-card-and-limits-panel.md) | Console: Add-ons card and usage limits panel | AFK | 217, 218 | **AA** |
+| [220](220-grove-team-spend-limit-at-request-time.md) | Grove: a per-team spend limit checked at request time | AFK | — | **AA** |
+| [221](221-push-llm-limit-and-llm-page.md) | Push the LLM limit to Grove, and show the plan on the LLM page | AFK | 218, 220 | **AA** |
+| [222](222-addon-allowance-notices.md) | Notices at 80%, at 100%, and at the extra limit | AFK | 218 | **AA** |
+| [223](223-desk-team-addons-tab.md) | Desk: Team › Add-ons tab | AFK | 221 | **AA** |
+| [224](224-object-storage-included-and-extra.md) | Object Storage page: included and extra | AFK | 216 | **AA** |
+| [225](225-cargo-team-quota-and-storage-stop.md) | Cargo team quota, then a storage stop and limit | **HITL** | 218 | **AA** (post) |
 
 ## Atlas Integration milestone (AT)
 
@@ -387,6 +399,16 @@ From the [central billing leak audit](../billing-leak-audit.md) of 23 Nov 2026: 
 
 - **#198 and #199 first.** Each is small and stops an open leak.
 - **#200** follows #197, or applies its rule to the daily IPv4 count if #197 ships first.
+
+## Add-on allowances milestone (AA)
+
+From [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md). Everything is behind `Central Settings.enable_addon_allowances`, so each slice can merge while the flag is off. Each PR description carries its design artboard and real screenshots.
+
+- **Step 1, catalog:** #214, then #215.
+- **Step 2, rating:** #216, then #217 and #218.
+- **Step 3, LLM stop:** #220 (Grove) can start at once; #221 needs #218 and #220.
+- **Step 4, screens and notices:** #219, #222, #223, #224.
+- **Later:** #225 needs a team quota in Cargo.
 
 ## Notes
 
