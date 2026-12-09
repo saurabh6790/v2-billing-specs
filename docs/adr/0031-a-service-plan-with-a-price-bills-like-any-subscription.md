@@ -41,7 +41,9 @@ Only the invoice that ends on the month's last day carries a Monthly line. An in
 
 ### 3. The category says whether the price uses the spending limit
 
-`Plan Category` gets `is_outside_spending_limit` (Check, default off). `team_run_rate` and `locked_team_run_rate` leave out a subscription whose category has it on. Nothing checks plan names.
+`Plan Category` gets `is_outside_spending_limit` (Check, default off). The tier-cap checks (the headroom check before a create or resize, the available amount on the catalog, and the readiness check of the tier cap) leave out a subscription whose category has it on. Nothing checks plan names.
+
+`team_run_rate` and `locked_team_run_rate` keep the full amount the team pays. The check that a team's credits fund what it runs (`settlement.credit_funded_headroom`) reads them, so a team with credits and no payment method cannot run an out-of-limit plan that its wallet does not pay for.
 
 ### 4. A service plan is catalog data
 
@@ -51,7 +53,7 @@ A new service plan needs a Plan under a Fixed category with the right `billing_i
 
 - One invoice path bills every kind of plan: server plans, bundles, add-on plans and metered plans.
 - frappe/central#1090 drops `ai_plan_line_items` and its AI plan-name checks. Its `AI Subscription` category becomes Fixed, Monthly, outside the spending limit.
-- The dashboard forecast (`compute_line_items`, per cluster) must add the lines with no cluster, or the forecast leaves out the plan's price.
+- The forecast and re-rating read `team_line_items`, so they show the plan's price with no change of their own.
 - `Plan Category` validation refuses a Fixed category with Monthly that also has `provision_target = Server`, because a server bills by time.
 
 ## Considered and rejected
