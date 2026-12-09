@@ -1,6 +1,6 @@
 # 216 — Pool allowances per team and resource
 
-**Type:** AFK · **Milestone:** AA · **Blocked by:** 214 · **Area:** `central/billing/catalog/` (new `allowances.py`), `central/billing/revenue/bundled_buckets.py`, `report_subjects.py`, `storage_bridge.py`, `service_reports.py`, `usage_recount.py`
+**Type:** AFK · **Milestone:** AA · **Blocked by:** 214, 236 · **Area:** `central/billing/catalog/` (new `allowances.py`), `central/billing/revenue/bundled_buckets.py`, `report_subjects.py`, `storage_bridge.py`, `service_reports.py`, `usage_recount.py`
 
 [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md) §3.
 

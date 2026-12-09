@@ -116,3 +116,7 @@ Central sends a console notice and an email at 80% of the allowance, at 100%, an
 
 - Amends [ADR 0008](0008-add-on-as-metered-single-resource-plan.md): a plan's includes are no longer limited to one row for allowance purposes. The metered plan stays single-resource and stays the price of extra usage.
 - Amends [ADR 0015](0015-consumer-service-metering-api-contract.md) §3: the policy after the allowance is per include. `settlement_mode` is read only for includes with no `after_allowance`.
+
+## Amended by
+
+- [ADR 0031](0031-a-service-plan-with-a-price-bills-like-any-subscription.md): the monthly price of a bundle or an add-on plan reaches the invoice, with or without a server.

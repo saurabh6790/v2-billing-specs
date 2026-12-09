@@ -185,6 +185,7 @@ After checking every open issue against central develop (8e38cc1d). Done and obs
 |---|---|---|
 | **P0: losing or overcharging money** | #235 bill to date (ADR first), #199 suspension leaves AI keys and storage on, #198 trial server that never reports runs free, #176 stopped server bills in full, #120 Razorpay UPI ₹1 authorisation is not refunded | Real money now |
 | **P1: payment safety and operations** | #131 (reprocess a webhook from Desk), #132 (refunds made in the gateway dashboard), #134 (dispute alerts, `funds_withdrawn`), #129 (Stripe card detach, `automatically_updated`), #145 (last two alert paths to Raven), #203, #201, #167 (payment link, Cancel effects) | The rest of the money path, and operator actions |
+| **P1: service plans bill their price** | #236 ([ADR 0031](../docs/adr/0031-a-service-plan-with-a-price-bills-like-any-subscription.md)) | A service plan with no server is not charged its price. Nothing sold yet, but frappe/central#1090 (AI plans) is the first and should build on it |
 | **P1: INR collection** | #190 eNACH above ₹15,000 | Large INR bills are not auto-debited (HITL) |
 | **P2: add-on allowances** | #214, #215, #216, #217, #218, #220, #221, #219, #222, #223, #224 | New product behind a flag |
 | **P2: customer billing pages** | #156, #185, #159, #164, #165, #163, #168, #158 | Bugs and misleading screens |
@@ -426,6 +427,7 @@ Decisions already made (9 Nov 2026): Prepaid = the wallet pays first, the saved 
 | [233](233-sync-customer-without-billable-activity.md) | ✅ Send a team's customer, address and contact to ERPNext without waiting for a subscription or invoice | AFK | P1 | S | — |
 | [234](234-operator-settles-an-invoice-now.md) | ✅ An operator settles one invoice now, with a payment method the team has | AFK | P1 | M | — |
 | [235](235-bill-a-team-to-date.md) | Bill a team to date, in the middle of a month | AFK | P1 | L | — |
+| [236](236-service-plan-price-reaches-the-invoice.md) | A service plan's monthly price never reaches the invoice when the plan has no server | AFK | P1 | M | — |
 
 - **Quick wins first:** #151, #152, #153, #154, #155, #170 (each under a day, no decision needed).
 - **#146** builds on **#125** (record why setups and top-ups failed).
@@ -454,8 +456,9 @@ From the [central billing leak audit](../billing-leak-audit.md) of 23 Nov 2026: 
 
 From [ADR 0030](../docs/adr/0030-add-on-allowances-pooled-per-team-with-a-policy-per-include.md). Everything is behind `Central Settings.enable_addon_allowances`, so each slice can merge while the flag is off. Each PR description carries its design artboard and real screenshots.
 
+- **Step 0, plan price:** #236 ([ADR 0031](../docs/adr/0031-a-service-plan-with-a-price-bills-like-any-subscription.md)). A bundle or add-on plan with no server must bill its price before its allowance matters. frappe/central#1090 (AI plans) builds on it.
 - **Step 1, catalog:** #214, then #215.
-- **Step 2, rating:** #216, then #217 and #218.
+- **Step 2, rating:** #216 (needs #236), then #217 and #218.
 - **Step 3, LLM stop:** #220 (Grove) can start at once; #221 needs #218 and #220.
 - **Step 4, screens and notices:** #219, #222, #223, #224.
 - **Later:** #225 needs a team quota in Cargo.
